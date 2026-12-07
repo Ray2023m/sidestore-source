@@ -1,0 +1,22 @@
+{
+  "source": {
+    "name": "My Personal IPA Source",
+    "identifier": "com.ray2023m.sidestore-source",
+    "sourceURL": "https://raw.githubusercontent.com/Ray2023m/sidestore-source/main/apps.json"
+  },
+  "apps": [
+    {
+      "enabled": true,
+      "source": "github_release",
+      "name": "MoviePilot",
+      "developerName": "MoviePilot",
+      "repo": "jxxghp/MoviePilot-App",
+      "asset_patterns": [
+        "(?i)^MoviePilot-[0-9.]+-ios-unsigned\\.ipa$"
+      ],
+      "exclude_patterns": [],
+      "iconURL": "",
+      "localizedDescription": "MoviePilot iOS / iPadOS client. Unsigned IPA; signing is required before installation."
+    }
+  ]
+}
