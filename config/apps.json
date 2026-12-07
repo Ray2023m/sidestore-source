@@ -1,9 +1,11 @@
 {
   "source": {
     "name": "My Personal IPA Source",
-    "identifier": "com.ray2023m.sidestore-source",
-    "sourceURL": "https://raw.githubusercontent.com/Ray2023m/sidestore-source/main/apps.json",
-    "iconURL": "https://raw.githubusercontent.com/Ray2023m/sidestore-source/main/assets/source-icon.png"
+    "subtitle": "Ray2023m 自用 IPA 软件源",
+    "description": "个人维护的 AltSource 格式 IPA 软件源，提供上游 IPA 下载链接，可配合 LiveContainer 使用。",
+    "iconURL": "https://avatars.githubusercontent.com/u/127128984?v=4",
+    "website": "https://github.com/Ray2023m/sidestore-source",
+    "tintColor": "#4F7FFF"
   },
   "apps": [
     {
@@ -17,7 +19,9 @@
       ],
       "exclude_patterns": [],
       "iconURL": "",
-      "localizedDescription": "MoviePilot iOS / iPadOS client. Unsigned IPA; signing is required before installation."
+      "localizedDescription": "MoviePilot iOS / iPadOS client. Unsigned IPA; signing is required before installation.",
+      "subtitle": "MoviePilot iOS 客户端",
+      "category": "utilities"
     },
     {
       "enabled": true,
@@ -30,7 +34,9 @@
       ],
       "exclude_patterns": [],
       "iconURL": "",
-      "localizedDescription": "小果影视 iOS 客户端。上游发布的是未签名 IPA，安装前需要自行签名。"
+      "localizedDescription": "小果影视 iOS 客户端。上游发布的是未签名 IPA，安装前需要自行签名。",
+      "subtitle": "小果影视 iOS 客户端",
+      "category": "entertainment"
     }
   ]
 }
