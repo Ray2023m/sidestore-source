@@ -1,5 +1,5 @@
 {
-  "name": "My Personal IPA Source",
+  "name": "IPA Source",
   "subtitle": "Ray2023m 自用 IPA 软件源",
   "description": "个人维护的 AltSource 格式 IPA 软件源，提供上游 IPA 下载链接，可配合 LiveContainer 使用。",
   "iconURL": "https://raw.githubusercontent.com/Ray2023m/sidestore-source/main/assets/source-icon.png",
