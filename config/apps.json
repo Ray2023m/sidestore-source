@@ -67,6 +67,21 @@
       "localizedDescription": "i短剧：免费开源的 iOS 多源短剧、视频、漫画与 Telegram 聚合播放器，采用 SwiftUI 与 QuickJS 插件沙箱。上游发布未签名 IPA，安装前需要自行签名。",
       "subtitle": "多源短剧、视频与漫画聚合播放器",
       "category": "entertainment"
+    },
+    {
+      "enabled": true,
+      "source": "github_release",
+      "name": "HGhubX",
+      "developerName": "zxsos",
+      "repo": "zxsos/HGhubX",
+      "asset_patterns": [
+        "(?i)^HGhubX_[0-9.]+_ios\\.ipa$"
+      ],
+      "exclude_patterns": [],
+      "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/main/src-tauri/icons/ios/AppIcon-512@2x.png",
+      "localizedDescription": "HGhubX 是一款基于 Tauri、React 与 Rust 构建的跨平台短剧客户端。此源仅收录上游 GitHub Release 中的 iOS IPA 安装包。",
+      "subtitle": "跨平台短剧客户端",
+      "category": "entertainment"
     }
   ]
 }
