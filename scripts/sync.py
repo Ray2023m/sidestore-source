@@ -119,7 +119,7 @@ def build_one(item: dict) -> dict:
     meta = None
 
     if kind == "github_release":
-        include_patterns = item.get("asset_patterns", [r".*\\.ipa$"])
+        include_patterns = item.get("asset_patterns", [r".*\.ipa$"])
         exclude_patterns = item.get("exclude_patterns", [])
         release_modes = [False]
         if item.get("include_prereleases", False):
@@ -159,7 +159,7 @@ def build_one(item: dict) -> dict:
             if release_notes:
                 notes = str(release_notes)[:4000]
                 entry["localizedDescription"] = (
-                    "【预发布版】\\n" + notes if is_prerelease else notes
+                    "【预发布版】\n" + notes if is_prerelease else notes
                 )
             elif is_prerelease:
                 entry["localizedDescription"] = "【预发布版】此版本来自上游预发布渠道。"
