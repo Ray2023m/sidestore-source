@@ -77,6 +77,30 @@
       },
       "iconURL": "https://raw.githubusercontent.com/gangz1o/OiiQT/master/OiiQT/Assets.xcassets/AppIcon.appiconset/OiiQT_APPIcon.png",
       "localizedDescription": "OiiQT：在 iPhone 和 iPad 上管理 qBittorrent、Transmission 和 MoviePilot 服务。需要 iOS/iPadOS 18.0 或更高版本；上游发布未签名 IPA，安装前需要自行签名。"
+    },
+    {
+      "name": "i短剧",
+      "bundleIdentifier": "com.local.STV",
+      "developerName": "my-name-is-alan",
+      "subtitle": "多源短剧、视频与漫画聚合播放器",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "1.0.16",
+          "date": "2026-12-07T03:50:27Z",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.16-release/STV-1.0.16b17-unsigned.ipa",
+          "size": 60661994,
+          "buildVersion": "17",
+          "minOSVersion": "16.0",
+          "localizedDescription": "### i短剧 v1.0.16\n\n本版本汇总修复了 **HyperOS 3 / Android 16 冷启动闪退加固、汽水音乐扫码登录、长视频进度条拖动回跳、安卓自动旋转来回翻转、iOS 全屏状态栏异常（#97）与导航栏偶发消失、以及详情页换源片源上限（#98）** 等问题。\n\n#### Android 稳定性与体验修复\n- **HyperOS 3 / Android 16 冷启动防闪退加固**：\n  - 修复自研 AGSL 液态玻璃管线中的嵌套 `RenderNode.beginRecording()` 与极小缩放矩阵绘制，并为所有 `RuntimeShader`、`RenderEffect`、`Haze` 模糊及弹窗 `FLAG_BLUR_BEHIND` 补充异常熔断与即时降级保护。\n  - 新增冷启动首帧渲染看门狗（`GlassRenderSafety`）：若特定系统/GPU 驱动在首帧发生原生 `RenderThread` 崩溃，下次启动将自动切换为安全渲染模式（纯 Compose 半透明样式，跳过全部离屏 `RenderNode` / AGSL / Haze 模糊），并在系统或应用更新后自动重新探测；同时支持未捕获异常落盘至 `files/last_crash.txt`。\n- **自动旋转防来回翻转**：统一非播放态手机竖屏锁定逻辑与全屏切换期方向过渡锁，修复开启系统自动旋转时横竖屏反复跳动的问题。\n- **详情页换源取消片源数限制（#98）**：移除详情页换源仅搜索前 12 个片源与候选结果截断的限制。\n\n#### iOS 修复\n- **浅色主题全屏状态栏异常与黑白闪烁（#97）**：改由宿主视图控制器 `StatusBarHostVC` 通过 owner-keyed 状态栏样式栈统一接管全屏/深色页面状态栏，不再翻转底层窗口色系，彻底消除浅色模式下进出播放器时的状态栏变黑与闪烁。\n- **偶发底部导航栏消失**：加固根导航栏与搜索/首页切换状态同步，修复特定返回路径下 TabBar 偶发丢失的问题。\n\n#### 跨端修复（iOS / Android / Desktop）\n- **汽水音乐扫码登录修复**：对齐汽水扫码接口、状态码解析（含已扫码/二次验证/限流与 Cookie 写回）及轮询退避机制；Android 端本地二维码编码升级支持 Version 4–10（最多 271 字节），确保超长 `qrcode_index_url` 可正常生成与识别。\n- **长视频拖动进度条先回退到 0 再跳回**：在 iOS（AVPlayer / MPV）、Android 与 Desktop 播放器中增加拖动后 Seek Hold 保护并保留有效总时长，避免拖动释放瞬间进度条闪回 `00:00`。\n\n---\n- **iOS**：包内版本 1.0.16 build 17（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：25aa819059573c3324cbb3a1ab24b0d847c161d3\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/47741995668\n"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "iconURL": "https://raw.githubusercontent.com/my-name-is-alan/iDuanJu/main/STV/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "localizedDescription": "i短剧：免费开源的 iOS 多源短剧、视频、漫画与 Telegram 聚合播放器，采用 SwiftUI 与 QuickJS 插件沙箱。上游发布未签名 IPA，安装前需要自行签名。"
     }
   ]
 }
