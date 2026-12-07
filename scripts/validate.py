@@ -43,6 +43,9 @@ for index, app in enumerate(data["apps"]):
         fail(f"apps[{index}].appPermissions must be an object")
     if not app.get("category"):
         fail(f"apps[{index}] missing category")
+    icon = app.get("iconURL")
+    if not isinstance(icon, str) or not icon.startswith("https://"):
+        fail(f"apps[{index}].iconURL must be an HTTPS URL")
     for version in app["versions"]:
         for key in ("version", "date", "downloadURL"):
             if not version.get(key):
