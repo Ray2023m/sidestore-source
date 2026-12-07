@@ -187,6 +187,7 @@ def main() -> int:
         "name": source["name"],
         "identifier": source["identifier"],
         "sourceURL": source["sourceURL"],
+        "iconURL": source.get("iconURL", ""),
         "apps": apps,
     }
     OUTPUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
