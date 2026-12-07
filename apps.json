@@ -149,6 +149,30 @@
       },
       "iconURL": "https://raw.githubusercontent.com/TouchFriend/DoubanMApp/main/DoubanMApp/icon.png",
       "localizedDescription": "基于官方豆瓣 iOS 客户端修改的无广告版本，保留原有功能并优化浏览体验。适用于非越狱 iOS/iPadOS 设备；上游发布 IPA，安装前需要自行签名。"
+    },
+    {
+      "name": "Selene",
+      "bundleIdentifier": "org.moontechlab.selene",
+      "developerName": "MoonTechLab",
+      "subtitle": "MoonTV / Helios 多源影视客户端",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "1.6.8",
+          "date": "2026-05-25T10:26:26Z",
+          "downloadURL": "https://github.com/MoonTechLab/Selene/releases/download/v1.6.8/selene-1.6.8.ipa",
+          "size": 21844544,
+          "buildVersion": "2158",
+          "minOSVersion": "13.0",
+          "localizedDescription": "修复长按视频卡片弹出菜单时遮罩失效，导致菜单无法关闭、点击与滑动穿透到下层页面的问题。"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "iconURL": "https://raw.githubusercontent.com/MoonTechLab/Selene/main/logo.jpg",
+      "localizedDescription": "Selene 是基于 MoonTV v100 / Helios 后端的跨平台影视客户端，使用 Flutter 构建，支持多源聚合搜索、播放记录、收藏与 DLNA 投屏。iOS 最低支持 13.0；上游发布 IPA，安装前需要自行签名。"
     }
   ]
 }
