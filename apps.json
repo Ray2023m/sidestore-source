@@ -125,6 +125,30 @@
       },
       "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/main/src-tauri/icons/ios/AppIcon-512@2x.png",
       "localizedDescription": "HGhubX 是一款基于 Tauri、React 与 Rust 构建的跨平台短剧客户端。此源仅收录上游 GitHub Release 中的 iOS IPA 安装包。"
+    },
+    {
+      "name": "豆瓣（去广告版）",
+      "bundleIdentifier": "com.douban.frodo.dddd",
+      "developerName": "TouchFriend",
+      "subtitle": "豆瓣 iOS 去广告优化版",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "7.134.0",
+          "date": "2026-10-24T08:15:45Z",
+          "downloadURL": "https://github.com/TouchFriend/DoubanMApp/releases/download/1.2.0/douban-7.134.0.v1.2.0.ipa",
+          "size": 103252086,
+          "buildVersion": "071340002",
+          "minOSVersion": "15.0",
+          "localizedDescription": "适配豆瓣 7.134.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "iconURL": "https://raw.githubusercontent.com/TouchFriend/DoubanMApp/main/DoubanMApp/icon.png",
+      "localizedDescription": "基于官方豆瓣 iOS 客户端修改的无广告版本，保留原有功能并优化浏览体验。适用于非越狱 iOS/iPadOS 设备；上游发布 IPA，安装前需要自行签名。"
     }
   ]
 }
