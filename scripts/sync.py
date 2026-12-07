@@ -166,6 +166,20 @@ def main() -> int:
     failures = []
     seen = set()
 
+    # Keep the previously published catalog as history. A sync should add or
+    # refresh versions, not erase versions that were already published.
+    previous_by_bundle = {}
+    if OUTPUT.exists():
+        try:
+            previous = json.loads(OUTPUT.read_text(encoding="utf-8"))
+            previous_by_bundle = {
+                app.get("bundleIdentifier"): app
+                for app in previous.get("apps", [])
+                if app.get("bundleIdentifier")
+            }
+        except (OSError, json.JSONDecodeError):
+            print("Warning: existing apps.json could not be read; starting fresh.", file=sys.stderr)
+
     for item in config.get("apps", []):
         if not item.get("enabled", True):
             continue
@@ -176,8 +190,21 @@ def main() -> int:
             if bundle in seen:
                 raise ValueError(f"Duplicate bundle identifier: {bundle}")
             seen.add(bundle)
+
+            # Merge by downloadURL, keeping the newest entry first and retaining
+            # older versions already present in the published AltSource.
+            previous_app = previous_by_bundle.get(bundle, {})
+            previous_versions = previous_app.get("versions", [])
+            merged = list(app.get("versions", []))
+            current_urls = {v.get("downloadURL") for v in merged}
+            merged.extend(
+                v for v in previous_versions
+                if v.get("downloadURL") and v.get("downloadURL") not in current_urls
+            )
+            app["versions"] = merged
+
             apps.append(app)
-            print(f"OK  {label}: {bundle} {app['versions'][0]['version']}")
+            print(f"OK  {label}: {bundle} {app['versions'][0]['version']} ({len(merged)} version(s))")
         except Exception as exc:
             failures.append((label, str(exc)))
             print(f"ERR {label}: {exc}", file=sys.stderr)
