@@ -37,6 +37,21 @@
       "localizedDescription": "小果影视 iOS 客户端。上游发布的是未签名 IPA，安装前需要自行签名。",
       "subtitle": "小果影视 iOS 客户端",
       "category": "entertainment"
+    },
+    {
+      "enabled": true,
+      "source": "github_release",
+      "name": "OiiQT",
+      "developerName": "gangz1o",
+      "repo": "gangz1o/OiiQT",
+      "asset_patterns": [
+        "(?i)^OiiQT-unsigned\\.ipa$"
+      ],
+      "exclude_patterns": [],
+      "iconURL": "https://raw.githubusercontent.com/gangz1o/OiiQT/master/OiiQT/Assets.xcassets/AppIcon.appiconset/OiiQT_APPIcon.png",
+      "localizedDescription": "OiiQT：在 iPhone 和 iPad 上管理 qBittorrent、Transmission 和 MoviePilot 服务。需要 iOS/iPadOS 18.0 或更高版本；上游发布未签名 IPA，安装前需要自行签名。",
+      "subtitle": "qBittorrent、Transmission 与 MoviePilot 管理客户端",
+      "category": "utilities"
     }
   ]
 }
