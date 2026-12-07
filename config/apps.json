@@ -2,7 +2,8 @@
   "source": {
     "name": "My Personal IPA Source",
     "identifier": "com.ray2023m.sidestore-source",
-    "sourceURL": "https://raw.githubusercontent.com/Ray2023m/sidestore-source/main/apps.json"
+    "sourceURL": "https://raw.githubusercontent.com/Ray2023m/sidestore-source/main/apps.json",
+    "iconURL": "https://raw.githubusercontent.com/Ray2023m/sidestore-source/main/assets/source-icon.svg"
   },
   "apps": [
     {
