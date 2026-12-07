@@ -53,5 +53,9 @@ for index, app in enumerate(data["apps"]):
         parsed = urlparse(version["downloadURL"])
         if parsed.scheme != "https" or not parsed.netloc:
             fail(f"apps[{index}] has a non-HTTPS downloadURL")
+        if "-pre." in version["downloadURL"].lower():
+            fail(f"apps[{index}] contains a prerelease IPA; this source is stable-only")
+        if str(version.get("localizedDescription", "")).startswith("【预发布版】"):
+            fail(f"apps[{index}] contains prerelease metadata; this source is stable-only")
 
 print(f"Valid AltSource JSON: {len(data['apps'])} app(s)")
