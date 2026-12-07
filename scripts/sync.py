@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Build an AltSource-compatible apps.json using upstream IPA URLs only."""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import tempfile
+import urllib.request
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+from plistlib import loads as plist_loads
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / "config" / "apps.json"
+OUTPUT = ROOT / "apps.json"
+TOKEN = os.getenv("GITHUB_TOKEN", "")
+
+
+def request(url: str, *, api: bool = False) -> bytes:
+    headers = {"User-Agent": "my-ipa-source-sync/1.0"}
+    if api:
+        headers["Accept"] = "application/vnd.github+json"
+        if TOKEN:
+            headers["Authorization"] = f"Bearer {TOKEN}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=60) as response:
+        return response.read()
+
+
+def github_latest(repo: str) -> dict:
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
+        raise ValueError(f"Invalid GitHub repo: {repo}")
+    url = f"https://api.github.com/repos/{repo}/releases/latest"
+    return json.loads(request(url, api=True))
+
+
+def matching_asset(assets: list, include: list[str], exclude: list[str]) -> dict:
+    candidates = []
+    for asset in assets:
+        name = asset.get("name", "")
+        if not name.lower().endswith(".ipa"):
+            continue
+        if include and not any(re.search(p, name, re.I) for p in include):
+            continue
+        if any(re.search(p, name, re.I) for p in exclude):
+            continue
+        candidates.append(asset)
+    if not candidates:
+        raise ValueError("No IPA asset matched asset_patterns/exclude_patterns")
+    return max(candidates, key=lambda item: int(item.get("size", 0)))
+
+
+def download_temp(url: str) -> Path:
+    fd, name = tempfile.mkstemp(suffix=".ipa")
+    os.close(fd)
+    path = Path(name)
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "my-ipa-source-sync/1.0"})
+        with urllib.request.urlopen(req, timeout=120) as response, path.open("wb") as out:
+            while True:
+                chunk = response.read(1024 * 1024)
+                if not chunk:
+                    break
+                out.write(chunk)
+        return path
+    except Exception:
+        path.unlink(missing_ok=True)
+        raise
+
+
+def ipa_metadata(path: Path) -> dict:
+    with zipfile.ZipFile(path) as archive:
+        plist_names = [
+            n for n in archive.namelist()
+            if re.fullmatch(r"Payload/[^/]+\.app/Info\.plist", n)
+        ]
+        if not plist_names:
+            raise ValueError("IPA does not contain Payload/*.app/Info.plist")
+        plist_names.sort(key=len)
+        info = plist_loads(archive.read(plist_names[0]))
+    bundle = info.get("CFBundleIdentifier")
+    version = info.get("CFBundleShortVersionString")
+    build = info.get("CFBundleVersion")
+    if not bundle or not version:
+        raise ValueError("IPA is missing CFBundleIdentifier or CFBundleShortVersionString")
+    return {
+        "bundleIdentifier": str(bundle),
+        "version": str(version),
+        "buildVersion": str(build or version),
+        "name": str(info.get("CFBundleDisplayName") or info.get("CFBundleName") or ""),
+        "minimumOSVersion": str(info.get("MinimumOSVersion") or ""),
+    }
+
+
+def build_one(item: dict) -> dict:
+    kind = item.get("source")
+    if kind == "github_release":
+        release = github_latest(item["repo"])
+        asset = matching_asset(
+            release.get("assets", []),
+            item.get("asset_patterns", [r".*\.ipa$"]),
+            item.get("exclude_patterns", []),
+        )
+        download_url = asset["browser_download_url"]
+        published = release.get("published_at") or release.get("created_at")
+        size = int(asset.get("size", 0))
+        release_notes = release.get("body") or item.get("localizedDescription", "")
+    elif kind == "direct_url":
+        download_url = item["downloadURL"]
+        if not download_url.startswith("https://"):
+            raise ValueError("direct_url entries must use HTTPS")
+        published = item.get("date") or datetime.now(timezone.utc).isoformat()
+        size = 0
+        release_notes = item.get("localizedDescription", "")
+    else:
+        raise ValueError(f"Unsupported source type: {kind}")
+
+    temp = download_temp(download_url)
+    try:
+        meta = ipa_metadata(temp)
+        actual_size = temp.stat().st_size
+    finally:
+        temp.unlink(missing_ok=True)
+
+    version = str(item.get("version") or meta["version"])
+    build = str(item.get("buildVersion") or meta["buildVersion"])
+    date = str(published or datetime.now(timezone.utc).isoformat())
+    version_entry = {
+        "version": version,
+        "date": date,
+        "downloadURL": download_url,
+        "size": actual_size or size,
+        "buildVersion": build,
+    }
+    if meta.get("minimumOSVersion"):
+        version_entry["minOSVersion"] = meta["minimumOSVersion"]
+    if release_notes:
+        version_entry["localizedDescription"] = str(release_notes)[:4000]
+
+    app_name = item.get("name") or meta.get("name") or meta["bundleIdentifier"]
+    app = {
+        "name": app_name,
+        "bundleIdentifier": meta["bundleIdentifier"],
+        "developerName": item.get("developerName", "Unknown Developer"),
+        "versions": [version_entry],
+    }
+    if item.get("iconURL"):
+        app["iconURL"] = item["iconURL"]
+    if item.get("localizedDescription"):
+        app["localizedDescription"] = item["localizedDescription"]
+    if item.get("tintColor"):
+        app["tintColor"] = item["tintColor"]
+    return app
+
+
+def main() -> int:
+    config = json.loads(CONFIG.read_text(encoding="utf-8"))
+    source = config["source"]
+    apps = []
+    failures = []
+    seen = set()
+
+    for item in config.get("apps", []):
+        if not item.get("enabled", True):
+            continue
+        label = item.get("name") or item.get("repo") or item.get("downloadURL", "unnamed")
+        try:
+            app = build_one(item)
+            bundle = app["bundleIdentifier"]
+            if bundle in seen:
+                raise ValueError(f"Duplicate bundle identifier: {bundle}")
+            seen.add(bundle)
+            apps.append(app)
+            print(f"OK  {label}: {bundle} {app['versions'][0]['version']}")
+        except Exception as exc:
+            failures.append((label, str(exc)))
+            print(f"ERR {label}: {exc}", file=sys.stderr)
+
+    if not apps:
+        print("No apps were generated. Enable and configure at least one valid app.", file=sys.stderr)
+        return 1
+
+    result = {
+        "name": source["name"],
+        "identifier": source["identifier"],
+        "sourceURL": source["sourceURL"],
+        "apps": apps,
+    }
+    OUTPUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {OUTPUT} with {len(apps)} app(s).")
+    if failures:
+        print(f"{len(failures)} app(s) failed; see log above.", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
