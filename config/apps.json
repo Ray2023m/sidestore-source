@@ -17,6 +17,19 @@
       "exclude_patterns": [],
       "iconURL": "",
       "localizedDescription": "MoviePilot iOS / iPadOS client. Unsigned IPA; signing is required before installation."
+    },
+    {
+      "enabled": true,
+      "source": "github_release",
+      "name": "小果影视",
+      "developerName": "Xanerix",
+      "repo": "Xanerix/guoapp",
+      "asset_patterns": [
+        "(?i)^guoapp-[0-9.]+\\+[0-9]+-ios-unsigned\\.ipa$"
+      ],
+      "exclude_patterns": [],
+      "iconURL": "",
+      "localizedDescription": "小果影视 iOS 客户端。上游发布的是未签名 IPA，安装前需要自行签名。"
     }
   ]
 }
