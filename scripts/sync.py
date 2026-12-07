@@ -30,18 +30,29 @@ def request(url: str, *, api: bool = False) -> bytes:
         return response.read()
 
 
-def github_release(repo: str, *, include_prereleases: bool = False) -> dict:
+def github_release(
+    repo: str,
+    *,
+    include_prereleases: bool = False,
+    include_patterns: list[str],
+    exclude_patterns: list[str],
+) -> tuple[dict, dict]:
+    """Return the newest release that contains an IPA matching our platform patterns."""
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
         raise ValueError(f"Invalid GitHub repo: {repo}")
     url = f"https://api.github.com/repos/{repo}/releases?per_page=100"
     releases = json.loads(request(url, api=True))
     for release in releases:
-        if release.get("draft") or (release.get("prerelease") and not include_prereleases):
+        if release.get("draft") or bool(release.get("prerelease")) != include_prereleases:
             continue
-        if any(asset.get("name", "").lower().endswith(".ipa") for asset in release.get("assets", [])):
-            return release
-    mode = "including prereleases" if include_prereleases else "stable releases only"
-    raise ValueError(f"No release with an IPA asset found ({mode})")
+        try:
+            asset = matching_asset(release.get("assets", []), include_patterns, exclude_patterns)
+        except ValueError:
+            # A release may contain only Android/desktop assets, or unrelated IPA assets.
+            continue
+        return release, asset
+    mode = "prerelease" if include_prereleases else "stable"
+    raise ValueError(f"No {mode} release contains an IPA matching asset_patterns")
 
 
 def matching_asset(assets: list, include: list[str], exclude: list[str]) -> dict:
@@ -104,48 +115,84 @@ def ipa_metadata(path: Path) -> dict:
 
 def build_one(item: dict) -> dict:
     kind = item.get("source")
+    versions = []
+    meta = None
+
     if kind == "github_release":
-        release = github_release(item["repo"], include_prereleases=bool(item.get("include_prereleases", False)))
-        asset = matching_asset(
-            release.get("assets", []),
-            item.get("asset_patterns", [r".*\.ipa$"]),
-            item.get("exclude_patterns", []),
-        )
-        download_url = asset["browser_download_url"]
-        published = release.get("published_at") or release.get("created_at")
-        size = int(asset.get("size", 0))
-        release_notes = release.get("body") or item.get("localizedDescription", "")
+        include_patterns = item.get("asset_patterns", [r".*\\.ipa$"])
+        exclude_patterns = item.get("exclude_patterns", [])
+        release_modes = [False]
+        if item.get("include_prereleases", False):
+            release_modes.append(True)
+
+        for is_prerelease in release_modes:
+            release, asset = github_release(
+                item["repo"],
+                include_prereleases=is_prerelease,
+                include_patterns=include_patterns,
+                exclude_patterns=exclude_patterns,
+            )
+            download_url = asset["browser_download_url"]
+            temp = download_temp(download_url)
+            try:
+                current_meta = ipa_metadata(temp)
+                actual_size = temp.stat().st_size
+            finally:
+                temp.unlink(missing_ok=True)
+
+            if meta is None:
+                meta = current_meta
+            elif current_meta["bundleIdentifier"] != meta["bundleIdentifier"]:
+                raise ValueError("Stable and prerelease IPA bundle identifiers do not match")
+
+            published = release.get("published_at") or release.get("created_at")
+            release_notes = release.get("body") or item.get("localizedDescription", "")
+            entry = {
+                "version": str(item.get("version") or current_meta["version"]),
+                "date": str(published or datetime.now(timezone.utc).isoformat()),
+                "downloadURL": download_url,
+                "size": actual_size or int(asset.get("size", 0)),
+                "buildVersion": str(item.get("buildVersion") or current_meta["buildVersion"]),
+            }
+            if current_meta.get("minimumOSVersion"):
+                entry["minOSVersion"] = current_meta["minimumOSVersion"]
+            if release_notes:
+                notes = str(release_notes)[:4000]
+                entry["localizedDescription"] = (
+                    "【预发布版】\\n" + notes if is_prerelease else notes
+                )
+            elif is_prerelease:
+                entry["localizedDescription"] = "【预发布版】此版本来自上游预发布渠道。"
+            versions.append(entry)
+
     elif kind == "direct_url":
         download_url = item["downloadURL"]
         if not download_url.startswith("https://"):
             raise ValueError("direct_url entries must use HTTPS")
         published = item.get("date") or datetime.now(timezone.utc).isoformat()
-        size = 0
-        release_notes = item.get("localizedDescription", "")
+        temp = download_temp(download_url)
+        try:
+            meta = ipa_metadata(temp)
+            actual_size = temp.stat().st_size
+        finally:
+            temp.unlink(missing_ok=True)
+        entry = {
+            "version": str(item.get("version") or meta["version"]),
+            "date": str(published),
+            "downloadURL": download_url,
+            "size": actual_size,
+            "buildVersion": str(item.get("buildVersion") or meta["buildVersion"]),
+        }
+        if meta.get("minimumOSVersion"):
+            entry["minOSVersion"] = meta["minimumOSVersion"]
+        if item.get("localizedDescription"):
+            entry["localizedDescription"] = str(item["localizedDescription"])[:4000]
+        versions.append(entry)
     else:
         raise ValueError(f"Unsupported source type: {kind}")
 
-    temp = download_temp(download_url)
-    try:
-        meta = ipa_metadata(temp)
-        actual_size = temp.stat().st_size
-    finally:
-        temp.unlink(missing_ok=True)
-
-    version = str(item.get("version") or meta["version"])
-    build = str(item.get("buildVersion") or meta["buildVersion"])
-    date = str(published or datetime.now(timezone.utc).isoformat())
-    version_entry = {
-        "version": version,
-        "date": date,
-        "downloadURL": download_url,
-        "size": actual_size or size,
-        "buildVersion": build,
-    }
-    if meta.get("minimumOSVersion"):
-        version_entry["minOSVersion"] = meta["minimumOSVersion"]
-    if release_notes:
-        version_entry["localizedDescription"] = str(release_notes)[:4000]
+    if not versions or meta is None:
+        raise ValueError("No IPA versions were generated")
 
     app_name = item.get("name") or meta.get("name") or meta["bundleIdentifier"]
     app = {
@@ -154,7 +201,8 @@ def build_one(item: dict) -> dict:
         "developerName": item.get("developerName", "Unknown Developer"),
         "subtitle": item.get("subtitle", "IPA 下载"),
         "category": item.get("category", "other"),
-        "versions": [version_entry],
+        # Stable release is intentionally first; prereleases follow and are labeled.
+        "versions": versions,
         "appPermissions": {"entitlements": [], "privacy": {}},
     }
     if item.get("iconURL"):
@@ -164,7 +212,6 @@ def build_one(item: dict) -> dict:
     if item.get("tintColor"):
         app["tintColor"] = item["tintColor"]
     return app
-
 
 def main() -> int:
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
