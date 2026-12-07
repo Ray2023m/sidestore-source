@@ -20,6 +20,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,6 +29,24 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Validate source configuration
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("config/apps.json").read_text(encoding="utf-8"))
+          if not isinstance(data.get("source"), dict):
+              raise SystemExit("config/apps.json must contain a source object")
+          apps = [app for app in data.get("apps", []) if app.get("enabled", True)]
+          if not apps:
+              raise SystemExit("config/apps.json has no enabled apps")
+          for app in apps:
+              if not app.get("iconURL", "").startswith("https://"):
+                  raise SystemExit(f"Missing HTTPS iconURL: {app.get('name', 'unnamed')}")
+          print(f"Validated {len(apps)} enabled app(s).")
+          PY
 
       - name: Generate source from upstream IPA links
         env:
