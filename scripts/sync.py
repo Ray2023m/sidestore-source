@@ -145,7 +145,10 @@ def build_one(item: dict) -> dict:
         "name": app_name,
         "bundleIdentifier": meta["bundleIdentifier"],
         "developerName": item.get("developerName", "Unknown Developer"),
+        "subtitle": item.get("subtitle", "IPA 下载"),
+        "category": item.get("category", "other"),
         "versions": [version_entry],
+        "appPermissions": {"entitlements": [], "privacy": {}},
     }
     if item.get("iconURL"):
         app["iconURL"] = item["iconURL"]
@@ -185,9 +188,11 @@ def main() -> int:
 
     result = {
         "name": source["name"],
-        "identifier": source["identifier"],
-        "sourceURL": source["sourceURL"],
+        "subtitle": source.get("subtitle", ""),
+        "description": source.get("description", ""),
         "iconURL": source.get("iconURL", ""),
+        "website": source.get("website", ""),
+        "tintColor": source.get("tintColor", "#4F7FFF"),
         "apps": apps,
     }
     OUTPUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
