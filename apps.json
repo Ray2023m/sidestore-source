@@ -53,6 +53,30 @@
       },
       "iconURL": "https://raw.githubusercontent.com/Xanerix/guoapp/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "localizedDescription": "小果影视 iOS 客户端。上游发布的是未签名 IPA，安装前需要自行签名。"
+    },
+    {
+      "name": "OiiQT",
+      "bundleIdentifier": "com.gangz1o.oiiqt",
+      "developerName": "gangz1o",
+      "subtitle": "qBittorrent、Transmission 与 MoviePilot 管理客户端",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.0.4",
+          "date": "2026-11-16T01:54:42Z",
+          "downloadURL": "https://github.com/gangz1o/OiiQT/releases/download/v1.0.4/OiiQT-unsigned.ipa",
+          "size": 8001978,
+          "buildVersion": "22",
+          "minOSVersion": "18.0",
+          "localizedDescription": "## English\n\n- OiiQT checks GitHub Releases at launch. When a newer IPA is available, a badge appears on the Settings tab.\n- Open **Settings → Check for Updates** to check manually, open SideStore or AltStore Classic to sign and install, or download the IPA.\n\nDownload `OiiQT-unsigned.ipa` for your first install of this version. It requires signing and supports iOS/iPadOS 18.0 or later. App version **1.0.4 (22)**.\n\n## 中文\n\n- OiiQT 启动时会检查 GitHub Releases。发现可下载的新版本后，「设置」标签会显示提示。\n- 在「设置 → 检查更新」可手动检查，打开 SideStore 或 AltStore Classic 签名安装，也可以直接下载 IPA。\n\n首次安装本版请下载 `OiiQT-unsigned.ipa` 并签名安装。要求 iOS/iPadOS 18.0 或更新版本，应用版本为 **1.0.4 (22)**。\n"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "iconURL": "https://raw.githubusercontent.com/gangz1o/OiiQT/master/OiiQT/Assets.xcassets/AppIcon.appiconset/OiiQT_APPIcon.png",
+      "localizedDescription": "OiiQT：在 iPhone 和 iPad 上管理 qBittorrent、Transmission 和 MoviePilot 服务。需要 iOS/iPadOS 18.0 或更高版本；上游发布未签名 IPA，安装前需要自行签名。"
     }
   ]
 }
