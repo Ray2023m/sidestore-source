@@ -27,6 +27,7 @@
         "entitlements": [],
         "privacy": {}
       },
+      "iconURL": "https://raw.githubusercontent.com/jxxghp/MoviePilot-App/v2/ios/MoviePilot/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "localizedDescription": "MoviePilot iOS / iPadOS client. Unsigned IPA; signing is required before installation."
     },
     {
@@ -50,6 +51,7 @@
         "entitlements": [],
         "privacy": {}
       },
+      "iconURL": "https://raw.githubusercontent.com/Xanerix/guoapp/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "localizedDescription": "小果影视 iOS 客户端。上游发布的是未签名 IPA，安装前需要自行签名。"
     }
   ]
