@@ -30,11 +30,18 @@ def request(url: str, *, api: bool = False) -> bytes:
         return response.read()
 
 
-def github_latest(repo: str) -> dict:
+def github_release(repo: str, *, include_prereleases: bool = False) -> dict:
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
         raise ValueError(f"Invalid GitHub repo: {repo}")
-    url = f"https://api.github.com/repos/{repo}/releases/latest"
-    return json.loads(request(url, api=True))
+    url = f"https://api.github.com/repos/{repo}/releases?per_page=100"
+    releases = json.loads(request(url, api=True))
+    for release in releases:
+        if release.get("draft") or (release.get("prerelease") and not include_prereleases):
+            continue
+        if any(asset.get("name", "").lower().endswith(".ipa") for asset in release.get("assets", [])):
+            return release
+    mode = "including prereleases" if include_prereleases else "stable releases only"
+    raise ValueError(f"No release with an IPA asset found ({mode})")
 
 
 def matching_asset(assets: list, include: list[str], exclude: list[str]) -> dict:
@@ -98,7 +105,7 @@ def ipa_metadata(path: Path) -> dict:
 def build_one(item: dict) -> dict:
     kind = item.get("source")
     if kind == "github_release":
-        release = github_latest(item["repo"])
+        release = github_release(item["repo"], include_prereleases=bool(item.get("include_prereleases", False)))
         asset = matching_asset(
             release.get("assets", []),
             item.get("asset_patterns", [r".*\.ipa$"]),
