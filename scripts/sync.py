@@ -128,29 +128,29 @@ def build_one(item: dict) -> dict:
             include_patterns=include_patterns,
             exclude_patterns=exclude_patterns,
         )
-            download_url = asset["browser_download_url"]
-            temp = download_temp(download_url)
-            try:
-                current_meta = ipa_metadata(temp)
-                actual_size = temp.stat().st_size
-            finally:
-                temp.unlink(missing_ok=True)
+        download_url = asset["browser_download_url"]
+        temp = download_temp(download_url)
+        try:
+            current_meta = ipa_metadata(temp)
+            actual_size = temp.stat().st_size
+        finally:
+            temp.unlink(missing_ok=True)
 
-            meta = current_meta
-            published = release.get("published_at") or release.get("created_at")
-            release_notes = release.get("body") or item.get("localizedDescription", "")
-            entry = {
-                "version": str(item.get("version") or current_meta["version"]),
-                "date": str(published or datetime.now(timezone.utc).isoformat()),
-                "downloadURL": download_url,
-                "size": actual_size or int(asset.get("size", 0)),
-                "buildVersion": str(item.get("buildVersion") or current_meta["buildVersion"]),
-            }
-            if current_meta.get("minimumOSVersion"):
-                entry["minOSVersion"] = current_meta["minimumOSVersion"]
-            if release_notes:
-                entry["localizedDescription"] = str(release_notes)[:4000]
-            versions.append(entry)
+        meta = current_meta
+        published = release.get("published_at") or release.get("created_at")
+        release_notes = release.get("body") or item.get("localizedDescription", "")
+        entry = {
+            "version": str(item.get("version") or current_meta["version"]),
+            "date": str(published or datetime.now(timezone.utc).isoformat()),
+            "downloadURL": download_url,
+            "size": actual_size or int(asset.get("size", 0)),
+            "buildVersion": str(item.get("buildVersion") or current_meta["buildVersion"]),
+        }
+        if current_meta.get("minimumOSVersion"):
+            entry["minOSVersion"] = current_meta["minimumOSVersion"]
+        if release_notes:
+            entry["localizedDescription"] = str(release_notes)[:4000]
+        versions.append(entry)
 
     elif kind == "direct_url":
         download_url = item["downloadURL"]
