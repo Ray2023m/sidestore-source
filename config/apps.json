@@ -52,6 +52,21 @@
       "localizedDescription": "OiiQT：在 iPhone 和 iPad 上管理 qBittorrent、Transmission 和 MoviePilot 服务。需要 iOS/iPadOS 18.0 或更高版本；上游发布未签名 IPA，安装前需要自行签名。",
       "subtitle": "qBittorrent、Transmission 与 MoviePilot 管理客户端",
       "category": "utilities"
+    },
+    {
+      "enabled": true,
+      "source": "github_release",
+      "name": "i短剧",
+      "developerName": "my-name-is-alan",
+      "repo": "my-name-is-alan/iDuanJu",
+      "asset_patterns": [
+        "(?i)^STV-[0-9.]+b[0-9]+-unsigned\\.ipa$"
+      ],
+      "exclude_patterns": [],
+      "iconURL": "https://raw.githubusercontent.com/my-name-is-alan/iDuanJu/main/STV/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "localizedDescription": "i短剧：免费开源的 iOS 多源短剧、视频、漫画与 Telegram 聚合播放器，采用 SwiftUI 与 QuickJS 插件沙箱。上游发布未签名 IPA，安装前需要自行签名。",
+      "subtitle": "多源短剧、视频与漫画聚合播放器",
+      "category": "entertainment"
     }
   ]
 }
