@@ -97,6 +97,21 @@
       "localizedDescription": "基于官方豆瓣 iOS 客户端修改的无广告版本，保留原有功能并优化浏览体验。适用于非越狱 iOS/iPadOS 设备；上游发布 IPA，安装前需要自行签名。",
       "subtitle": "豆瓣 iOS 去广告优化版",
       "category": "entertainment"
+    },
+    {
+      "enabled": true,
+      "source": "github_release",
+      "name": "Selene",
+      "developerName": "MoonTechLab",
+      "repo": "MoonTechLab/Selene",
+      "asset_patterns": [
+        "(?i)^selene-[0-9.]+\\.ipa$"
+      ],
+      "exclude_patterns": [],
+      "iconURL": "https://raw.githubusercontent.com/MoonTechLab/Selene/main/logo.jpg",
+      "localizedDescription": "Selene 是基于 MoonTV v100 / Helios 后端的跨平台影视客户端，使用 Flutter 构建，支持多源聚合搜索、播放记录、收藏与 DLNA 投屏。iOS 最低支持 13.0；上游发布 IPA，安装前需要自行签名。",
+      "subtitle": "MoonTV / Helios 多源影视客户端",
+      "category": "entertainment"
     }
   ]
 }
