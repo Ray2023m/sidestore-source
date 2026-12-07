@@ -22,7 +22,7 @@ try:
 except Exception as exc:
     fail(f"invalid JSON: {exc}")
 
-for key in ("name", "identifier", "sourceURL", "apps"):
+for key in ("name", "subtitle", "description", "iconURL", "website", "tintColor", "apps"):
     if key not in data:
         fail(f"missing top-level key: {key}")
 if not isinstance(data["apps"], list) or not data["apps"]:
@@ -39,6 +39,10 @@ for index, app in enumerate(data["apps"]):
     seen.add(bundle)
     if not isinstance(app["versions"], list) or not app["versions"]:
         fail(f"apps[{index}].versions must be a non-empty array")
+    if not isinstance(app.get("appPermissions"), dict):
+        fail(f"apps[{index}].appPermissions must be an object")
+    if not app.get("category"):
+        fail(f"apps[{index}] missing category")
     for version in app["versions"]:
         for key in ("version", "date", "downloadURL"):
             if not version.get(key):
