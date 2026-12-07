@@ -121,17 +121,13 @@ def build_one(item: dict) -> dict:
     if kind == "github_release":
         include_patterns = item.get("asset_patterns", [r".*\.ipa$"])
         exclude_patterns = item.get("exclude_patterns", [])
-        release_modes = [False]
-        if item.get("include_prereleases", False):
-            release_modes.append(True)
-
-        for is_prerelease in release_modes:
-            release, asset = github_release(
-                item["repo"],
-                include_prereleases=is_prerelease,
-                include_patterns=include_patterns,
-                exclude_patterns=exclude_patterns,
-            )
+        # This source intentionally publishes stable releases only.
+        release, asset = github_release(
+            item["repo"],
+            include_prereleases=False,
+            include_patterns=include_patterns,
+            exclude_patterns=exclude_patterns,
+        )
             download_url = asset["browser_download_url"]
             temp = download_temp(download_url)
             try:
@@ -140,11 +136,7 @@ def build_one(item: dict) -> dict:
             finally:
                 temp.unlink(missing_ok=True)
 
-            if meta is None:
-                meta = current_meta
-            elif current_meta["bundleIdentifier"] != meta["bundleIdentifier"]:
-                raise ValueError("Stable and prerelease IPA bundle identifiers do not match")
-
+            meta = current_meta
             published = release.get("published_at") or release.get("created_at")
             release_notes = release.get("body") or item.get("localizedDescription", "")
             entry = {
@@ -157,12 +149,7 @@ def build_one(item: dict) -> dict:
             if current_meta.get("minimumOSVersion"):
                 entry["minOSVersion"] = current_meta["minimumOSVersion"]
             if release_notes:
-                notes = str(release_notes)[:4000]
-                entry["localizedDescription"] = (
-                    "【预发布版】\n" + notes if is_prerelease else notes
-                )
-            elif is_prerelease:
-                entry["localizedDescription"] = "【预发布版】此版本来自上游预发布渠道。"
+                entry["localizedDescription"] = str(release_notes)[:4000]
             versions.append(entry)
 
     elif kind == "direct_url":
@@ -253,7 +240,10 @@ def main() -> int:
             current_urls = {v.get("downloadURL") for v in merged}
             merged.extend(
                 v for v in previous_versions
-                if v.get("downloadURL") and v.get("downloadURL") not in current_urls
+                if v.get("downloadURL")
+                and v.get("downloadURL") not in current_urls
+                and "-pre." not in v.get("downloadURL", "").lower()
+                and not str(v.get("localizedDescription", "")).startswith("【预发布版】")
             )
             app["versions"] = merged
 
