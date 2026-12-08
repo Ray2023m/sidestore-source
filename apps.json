@@ -14,6 +14,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "2.1.3",
+          "date": "2026-12-07T22:46:34Z",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.3/MoviePilot-2.1.3-ios-unsigned.ipa",
+          "size": 53865640,
+          "buildVersion": "49",
+          "minOSVersion": "16.0",
+          "localizedDescription": "MoviePilot 现已全面提供 **iOS / iPadOS**、**Android** 与 **HarmonyOS NEXT** 三端全原生客户端（统一版本 **`2.1.3`**），基于 Rust 共享业务内核直连 MoviePilot V3 后端。\n\n### 本版本核心亮点\n\n- **三端多分卷播放**：媒体服务器详情支持选择版本、音轨与字幕，按分卷顺序自动连播并累计显示进度；所选 `media_source_id` 完整透传至起播接口。\n- **iPad 与 iOS 播放体验修复**：修复 iPad 主导航构建时的栈溢出，补充系统菜单辅助功能标签及原生播放章节验收覆盖。\n- **Android 仪表盘与更新体验优化**：修复插件仪表盘图片显示，实时刷新可见 CPU/内存资源，并将手动检查更新置于自动检查和代理配置之前。\n- **HarmonyOS 与三端设置界面同步**：规范 Android/Harmony 设置与内联表单，补齐鸿蒙核心界面及媒体播放能力。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS** | `2.1.3` | `MoviePilot-2.1.3-ios-unsigned.ipa` | 需要 **iOS 16+**（小组件需 iOS 17+），下载后使用个人或企业证书重签安装（重签小组件请保持一致的 App Groups）。 |\n| **Android（推荐）** | `2.1.3` | `MoviePilot-2.1.3-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.1.3` | `MoviePilot-2.1.3-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.1.3` | `MoviePilot-2.1.3-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `49`（Android 版本代码 `2010349`，HarmonyOS 版本代码 `2010349`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[8d9072b0cf03dbfbba78e5534b77abda6eb8a3fc](https://github.com/jxxghp/MoviePilot-App/commit/8d9072b0cf03dbfbba78e5534b77abda6eb8a3fc)。\n"
+        },
+        {
           "version": "2.1.2",
           "date": "2026-12-06T09:23:56Z",
           "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.2/MoviePilot-2.1.2-ios-unsigned.ipa",
@@ -86,6 +95,15 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "1.0.18",
+          "date": "2026-12-07T08:37:50Z",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.18-release/STV-1.0.18b19-unsigned.ipa",
+          "size": 60656020,
+          "buildVersion": "19",
+          "minOSVersion": "16.0",
+          "localizedDescription": "### i短剧 v1.0.18\n\n本版本为 iOS 界面细节修复版本。\n\n#### iOS 体验修复\n- **移除首页底部 36pt 渐变遮罩层**：去掉 `HomeView` 底部跟随翻页容器宽度的 36pt `LinearGradient` 叠层，消除底部悬浮胶囊导航栏左右两侧露出底色残余的视觉问题，同时保留 `.padding(.bottom, indicator)` 与安全区约束不变。\n\n---\n- **iOS**：包内版本 1.0.18 build 19（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：e2097ad77d8461e6736b6ce77dbe406c5ba1d8da\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/47779139088\n"
+        },
+        {
           "version": "1.0.16",
           "date": "2026-12-07T03:50:27Z",
           "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.16-release/STV-1.0.16b17-unsigned.ipa",
@@ -109,6 +127,15 @@
       "subtitle": "跨平台短剧客户端",
       "category": "entertainment",
       "versions": [
+        {
+          "version": "3.6.5",
+          "date": "2026-12-08T10:25:59Z",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.6.5/HGhubX_3.6.5_ios.ipa",
+          "size": 7031722,
+          "buildVersion": "3.6.5",
+          "minOSVersion": "15.0",
+          "localizedDescription": "# HGhubX v3.6.5\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），重点修复起播二次转圈与预热脱靶、iOS `v3.6.0`–`v3.6.4` 非静音起播自中断暂停及切后台/换源卡死、非 RFC1918 局域网段识别问题，大幅优化长列表渲染与首屏样式加载，并全面扩充视频源插件加密、并发请求与媒体解包通用能力（Android TV 同步发布 `tv-v3.6.4`）。\n\n## 新增与优化\n1. **视频源插件 `host.crypto` 扩充与并发 `host.fetchAsync`（#592）**：零新增依赖扩充 AES-128/192/256（CBC/ECB/CTR/GCM 及二进制 `aadB64`）、MD5/SHA-1/SHA-384/SHA-512 与对应 HMAC、PBKDF2/HKDF、带 8 MiB 防压缩炸弹上限的 gzip/zlib/raw deflate 及二进制安全编解码；新增单调用最多 8 路并发的 `host.fetchAsync`，完整复用 `host.fetch` 安全边界与取消机制。\n2. **媒体层封面解密、伪装分片解包与内联 HLS 通用性（#593）**：封面 `imageDecrypt` 扩展支持 AES-128/256 CBC/ECB、`xor`、固定去头与魔数扫描，并支持受控 `/img` 防盗链 `Referer`/`User-Agent`；`hlsUnwrap` 新增固定去头与 MPEG-TS `0x47` 同步扫描（兼容伪装图片分片）；`PlayInfo` 支持安全 `Origin` 头及纯内存作用域内联 `playlist`/`hlsKey`（跨全平台一致），同时保持旧版 Ed25519 签名载荷字节级兼容。\n3. **标准版长列表窗口虚拟化与首屏冷路径 CSS 拆分（#591）**：分类、搜索、帖子与「我的」长列表超 48 项自动启用窗口虚拟化（600 项列表 DOM 节点压减 95%–97%），保留滚动恢复与触底加载；开启标准版冷路径样式按需分包，首屏阻塞 CSS 体积下降 43.5%（gzip 下降 42.1%），保持主题与 MD3 层叠顺序不变。\n4. **底层网络依赖统一至 `reqwest 0.13`（#590）**：移除冗余 `reqwest 0.12` 并缩减 12 个依赖包，通过预配置 `rustls(ring)` + `webpki-roots` 保持全平台证书校验一致。\n\n## 修复\n1. **播放起播二次转圈、续播中断首片与多码率预热脱靶（#594）**：此前 `onPlay` 在首帧未就绪时提前隐藏转圈并并发触发下集/下条 API 预拉，1ms 后重回 `waiting` 再次转圈；断点续播/跳过片头二次调用 `hls.startLoad` 中断在途首片；不带 `CODECS=` 的主清单与新建播放器实例绕过预热档位 -> 拆分 `onPlay` 与真实 `onPlaying` 语义、保护在途与已缓冲分片不被重复中止、修复视口分辨率首帧封顶与会话带宽延续，并补齐 Rust 命中 `PL_CACHE` 与单子表主清单预热，预热切集/划切起播耗时压减约 86%–87%。\n2. **iOS `v3.6.0`–`v3.6.4` 非静音「一播放就暂停」与切后台/换源卡死（#587）**：此前音频会话释放后非静音起播未预激活独占会话引发 `mediaserverd` 自中断暂停，退后台与中断通知在主线程同步阻塞 CoreAudio，iOS `ManagedMediaSource` 复用 `Hls` 易引发卡死，且 Tokio 阻塞线程池偏紧 -> 统一 iOS 非静音起播/续播/取消静音的预激活与防误暂停守卫，取消前台暂停退回 `Ambient` 并将后台/中断操作迁至异步队列，iOS 恢复换源重建 `Hls`，并将 Tokio 阻塞池上限放宽至 128。\n3. **非 RFC1918 自定义路由器内网段被「局域网互联」丢弃（#588）**：此前网卡枚举与对端校验仅放行 RFC1918 三段导致 `192.0.0.0/24` 等自定义内网段提示「未检测到局域网 IP」 -> 改按操作系统物理网卡类型、网关与具体子网掩码动态识别并按本机活跃局域网精确直连子网校验对端，继续拦截无关公网 IP。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的 NSIS 安装包与便携包（`x64`），保留应用内自动更新与本机数据；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3006005`），可从 `v3.6.x`/`v3.5.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 独立版同步见 `tv-v3.6.4`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos。\n\n## 验证\n- `main` 合入后全量推送检查：[标准版 CI #48035365692](https://github.com/zxsos/HGhubX/actions/runs/48035365692)、[TV CI #48035365665](https://github.com/zxsos/HGhubX/actions/runs/48035365665) 与 [Publish i18n Packs #48035365752](https://github.com/zxsos/HGhubX/actions/runs/48035365752) 全部通过。\n- 各单目标 PR 11/11 CI 全绿记录：[PR #594 CI #48034774239](https://github.com/zxsos/HGhubX/actions/runs/48034774239)、[PR #593 CI #48033835213](https://github.com/zxsos/HGhubX/actions/runs/48033835213)、[PR #592 CI #48033060953](https://github.com/zxsos/HGhubX/actions/runs/48033060953)、[PR #587 CI #48032990391](https://github.com/zxsos/HGhubX/actions/runs/48032990391)、[PR #591 CI #48027560463](https://github.com/zxsos/HGhubX/actions/runs/48027560463)、[PR #590 CI #48025607550](https://github.com/zxsos/HGhubX/actions/runs/48025607550)、[PR #588 CI #48021073034](https://github.com/zxsos/HGhubX/actions/runs/48021073034)。\n"
+        },
         {
           "version": "3.5.8",
           "date": "2026-12-07T02:29:42Z",
