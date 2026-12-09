@@ -95,6 +95,15 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "1.0.19",
+          "date": "2026-12-09T04:03:51Z",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.19-release/STV-1.0.19b20-unsigned.ipa",
+          "size": 60729074,
+          "buildVersion": "20",
+          "minOSVersion": "16.0",
+          "localizedDescription": "### i短剧 v1.0.19\n\n本版本新增全端应用更新检测与自动检测开关，重点修复 PC 桌面端播放流代理偶发打开失败问题，并加固跨端同步与 Windows 便携包分发完整性。\n\n#### 全端新增：应用更新检测与自动检测开关\n- **iOS / iPadOS**：在「我的 → 版本与更新」新增应用更新检测、**自动检测更新**开关及可选 GitHub 更新加速镜像；支持发现新版本弹窗查看更新说明、下载 `.ipa` 安装包、前往发布页或忽略当前版本。\n- **Android（手机 / 平板 / 电视）**：在「我的」与电视端「片源与更新」新增**自动检测更新**开关（关闭后启动零请求，仍可随时手动检查），并补齐 Android TV 启动自动检测与更新弹窗。\n- **PC 桌面端（macOS / Windows）**：在「设置与同步 → 软件更新」新增更新检测、**启动时自动检测更新**开关与更新加速镜像配置，自动匹配 macOS `.dmg` / Windows `.zip` 安装包并支持一键打开下载。\n\n#### PC 桌面端播放与分发修复\n- **本地流代理稳定性修复**：将流令牌表与图片令牌表彻底隔离并改用有序 LRU，消除浏览封面/预载分集时随机淘汰当前播放流令牌导致的 `Failed to open http://127.0.0.1:<port>/stream/....mp4` 报错；新增 CENC MP4 并发下载去重、异步线程解密、上游瞬断/502-504 自动重试、失败原因回传与自动刷新线路重试。\n- **回环代理兜底**：Windows 与 macOS 启动期自动为 `no_proxy` / `NO_PROXY` 补齐 `127.0.0.1,localhost,::1`，防止系统代理劫持本地流媒体服务。\n- **跨端同步与便携包加固**：对齐桌面端 MacCMS 站点 Key 与跨端音乐收藏去重；跟踪 `Cargo.lock` 启用 `--locked` 可复现构建，并在 Windows 便携 ZIP 打包时内置 MSVC 运行时并校验关键 DLL 完整性。\n\n---\n- **iOS**：包内版本 1.0.19 build 20（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **macOS (Apple Silicon)**：下载 `.dmg` 后将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **Windows (x64)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（APK / IPA / DMG / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：4676e728cabc231981da8603572152fed8634b86\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/48222347726\n"
+        },
+        {
           "version": "1.0.18",
           "date": "2026-12-07T08:37:50Z",
           "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.18-release/STV-1.0.18b19-unsigned.ipa",
@@ -127,6 +136,15 @@
       "subtitle": "跨平台短剧客户端",
       "category": "entertainment",
       "versions": [
+        {
+          "version": "3.7.1",
+          "date": "2026-12-09T14:15:27Z",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.1/HGhubX_3.7.1_ios.ipa",
+          "size": 7002824,
+          "buildVersion": "3.7.1",
+          "minOSVersion": "15.0",
+          "localizedDescription": "# HGhubX v3.7.1\n\n本版面向标准版（Windows、macOS、Linux、Android、iOS 与 HarmonyOS），新增可选的 VOD HLS 插播广告过滤，升级局域网同步以兼容 TV 端视频源置顶状态，并集中修复 Linux/iOS 加密直链大 MP4 播放超时与全端 CENC 边界窗口问题、同 ID 视频源覆盖更新后首页无法播放、Android 拒授相机权限打开扫码页卡死以及窄屏无源引导页排版错位（Android TV 独立版同步发布 `tv-v3.7.1`）。\n\n## 新增与优化\n1. **可选的 VOD HLS 插播广告过滤（#596）**：在「设置 → 播放」新增「过滤 HLS 插播广告」开关（默认关闭），开启后自动识别并剔除点播 HLS 清单中由不连续标记切入的短时插播广告段，保留正常分片与加密 IV 连续性，且跳过直播流与主清单以免误伤正片。\n2. **局域网互联同步视频源置顶状态（#622）**：标准版与 Android TV 局域网同步新增视频源置顶状态字段，跨端传源时自动保留置顶顺序。\n3. **视频源开发工具链升级（#624）**：新增站点头探 CLI `scripts/probe-site.mjs` 与零构建本地沙箱验证 CLI `scripts/verify-source.mjs`（含多语言人机验证页识别与离线 HTML 分析），完善源插件开发自检清单与文档。\n\n## 修复\n1. **Linux 桌面端 `mp4-cenc` 加密直链大 MP4 起播超时与全端 CENC 边界隐患（#627）**：此前 Linux 回环媒体代理对带解密计划的 `GET` 绕过流式通道，导致无 `Range` 请求掉入 11s/22s 整文件下载并触发 `HTTP 504`（iOS 闭合大 `Range` 亦被截短至 2 MiB）；全端 `cbc1`/`cbcs` 2 MiB 分块跨帧边界易回退整包、小范围首探可能误判为非 MP4 永久缓存透传 -> 改为在 Linux/iOS 回环通道直接边拉边解 `mp4-cenc`（覆盖 `cenc`/`cens`/`cbc1`/`cbcs`）与 `xor`/`aes` CTR 流，放宽全端 CBC 样本对齐窗口上限至 6 MiB，并为小范围首探补齐 512 KiB 头部重检。\n2. **同 ID 视频源更新或覆盖导入后首页无法播放（#621）**：此前同 ID 更新/覆盖视频源未刷新首页与播放缓存，导致首页旧卡片无法起播而分类与搜索正常，必须卸载重装才恢复 -> 将安装修订纳入活动源作用域，更新、覆盖或回滚后自动清理旧首页页数/去重缓存、详情与播放缓存并重置首页列表。\n3. **Android 拒授相机权限后打开扫码页震荡卡死（#625）**：此前相机权限被拒后切回页面触发 `visibilitychange` 循环重拉权限弹窗，并暴露 `wry` 并发权限回调覆写问题 -> 阻断终态拒权后的自动重拉并在弹窗提供手动「重试」，同步在 Android 构建期为 `wry` 补齐主线程权限请求串行队列与已授权短路。\n4. **窄屏手机无源引导页顶栏随正文滚入状态栏、按钮孤立折行与语言条遮挡（#626）**：固定引导页顶栏并拆分独立正文滚动区，窄屏移动端快捷导入 4 按钮调整为均衡 2×2 网格，并将引导页快捷语言条改为流内底部停靠避免遮挡下方卡片。\n\n## 安装与兼容提示\n- Windows 提供支持原地免卸载升级的 NSIS 安装包与便携包（`x64`），保留应用内自动更新与本机数据；macOS 提供 Universal DMG；Linux 提供 `amd64.deb` 与 `x86_64.rpm`。\n- Android 提供按 ABI 分包的签名 APK（`versionCode=3007001`），可从 `v3.7.0`/`v3.6.x` 直接覆盖升级，保留全部本地数据、视频源、账号会话与观看记录。\n- iOS（`.ipa`）与 HarmonyOS（`.hap`）为未签名包，需自行签名安装；Android TV 独立版同步见 `tv-v3.7.1`。\n\n## 致谢\n- 感谢代码贡献者 @zxsos、@zhujinrun。\n\n## 验证\n- PR #627（含新增常驻 Rust 单测 `cenc_stream_tests`、`stream_decrypt_bypass_tests`、`streaming_decrypt_tests`）11/11 CI 全绿：[标准版 CI #48311553489](https://github.com/zxsos/HGhubX/actions/runs/48311553489)、[TV CI #48311553495](https://github.com/zxsos/HGhubX/actions/runs/48311553495)、[i18n Packs Check #48311553520](https://github.com/zxsos/HGhubX/actions/runs/48311553520)。\n- 主线合入阶段 CI 全绿记录：[标准版 CI #48289766882](https://github.com/zxsos/HGhubX/actions/runs/48289766882)、[标准版 CI #48278248815](https://github.com/zxsos/HGhubX/actions/runs/48278248815)、[TV CI #48278248724](https://github.com/zxsos/HGhubX/actions/runs/48278248724)、[Publish i18n Packs #48278248778](https://github.com/zxsos/HGhubX/actions/runs/48278248778)。\n- 发布前本地版本与门禁核验：`node scripts/check-version-sync.mjs --target all`、`node scripts/check-doc-links.mjs`、`node scripts/check-shell-purity.mjs`、`node scripts/check-i18n.mjs`、`node scripts/check-size-budgets.mjs` 全部退出 `0`。\n"
+        },
         {
           "version": "3.6.5",
           "date": "2026-12-08T10:25:59Z",
