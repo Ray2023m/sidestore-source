@@ -95,6 +95,15 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "1.0.26",
+          "date": "2026-12-12T10:13:48Z",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.26-release/STV-1.0.26b27-unsigned.ipa",
+          "size": 61537895,
+          "buildVersion": "27",
+          "minOSVersion": "16.0",
+          "localizedDescription": "### 更新内容\n\n- **iPhone Duo（折叠屏）与宽屏页面布局修复**：\n  - 修复 `HomeView` 横向分页 `ScrollView` 未裁剪边界导致展开态首页右侧安全区漏出下一页（「频道」页按钮与标签）的问题。\n  - 重新平衡 `ProfileView`（「我的」页）宽屏双列布局，将频道/漫画/音乐/下载/片源/插件与版本信息均分至左列，与右列外观主题、版本列表、备份迁移及维护卡片 1:1 对齐，彻底消除折叠屏及 iPad 左半屏大面积空白。\n\n---\n- **iOS**：包内版本 1.0.26 build 27（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.26-android（versionCode 126）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：7c78027457014e75b784c3d24fef4049a5b08c8f\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/48957941970\n"
+        },
+        {
           "version": "1.0.22",
           "date": "2026-12-11T08:14:49Z",
           "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.22-release/STV-1.0.22b23-unsigned.ipa",
