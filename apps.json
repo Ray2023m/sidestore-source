@@ -95,6 +95,15 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "1.0.31",
+          "date": "2026-12-14T14:34:02Z",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.31-release/STV-1.0.31b32-unsigned.ipa",
+          "size": 62518426,
+          "buildVersion": "32",
+          "minOSVersion": "16.0",
+          "localizedDescription": "### 更新内容\n\n- **iOS 26/27 首页底部 Tab Bar 滚动收起/展开深度修复（#139）**：\n  - 将 `HomeTabBarScrollBinder` 下沉至当前激活来源页，利用页面几何边界与祖先关系 100% 排除外层横向分页器与相邻预加载页，精准绑定当前纵向 `UIScrollView`。\n  - 增加有限次渐进重试、来源/分类切换重绑、Tab 往返校验，以及基于 `ScrollViewDetachProbe` 与 `isHidden` KVO 的零轮询生命周期监听，骨架屏切列表或子页替换滚动视图后自动无感重绑。\n- **插件批量更新提速与去 SHA/签名拦截（三端）**：\n  - iOS 订阅页批量安装/更新与 `checkUpdates()` 改为 6 路并发并实时展示 `X/N` 进度，单请求超时缩短至 `10s / 15s`。\n  - 系统开启代理（机场/HTTP/SOCKS/PAC）时跳过阻塞式本地 `getaddrinfo` DNS 校验，彻底消除批量更新卡在校验的问题。\n  - 三端移除插件安装/加载时的 SHA-256 声明与签名拦截。\n- **iPhone Duo / 宽屏原生自适应与全屏模式（iOS）**：\n  - 显式开启 `UIRequiresFullScreen: false`，移除 Duo 外屏手动底栏侧边偏移，并让 iOS 26/27 原生 `TabView`（`.sidebarAdaptable`）在宽屏/折叠屏/iPad 上直接走系统自适应。\n- **插件列表模式详情页视觉升级与封面回退（三端）**：\n  - 优化 `detail({ mode: \"list\", items })` 作品合集视图，新增海报网格/紧凑列表切换与统计头栏，插件未返回主封面或副标题时自动回退至首个作品封面与作品总数。\n- **详情页标签点击跳转搜索（三端，#138）**：\n  - 详情页标签（`#标签`）支持直接点击跳转当前来源搜索页。\n- **插件订阅源自动更新（iOS，#132）**：\n  - 启动及回到前台时按 6 小时周期后台并发静默刷新订阅源，订阅页顶部提供开关控制。\n- **桌面端音乐默认音质切换（Desktop，#137）**：\n  - 补齐桌面端默认请求音质（标准 128k / 极高 320k / 无损 FLAC / Hi-Res 母带）设置持久化、播放页音质胶囊一键无缝切换与设置页配置入口。\n\n---\n- **iOS**：包内版本 1.0.31 build 32（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.31-android（versionCode 131）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：173450c26362fcfceaa80408c5a0b4e4c6baea92\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49302764927\n"
+        },
+        {
           "version": "1.0.28",
           "date": "2026-12-13T15:56:56Z",
           "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.28-release/STV-1.0.28b29-unsigned.ipa",
@@ -280,6 +289,15 @@
       "subtitle": "多端短剧与影视聚合客户端",
       "category": "entertainment",
       "versions": [
+        {
+          "version": "2.5.53",
+          "date": "2026-12-14T16:00:06Z",
+          "downloadURL": "https://github.com/jiaguoliang2022/guoapp/releases/download/app-v2.5.53-247/guoapp-2.5.53%2B247-ios-unsigned.ipa",
+          "size": 58780201,
+          "buildVersion": "247",
+          "minOSVersion": "15.5",
+          "localizedDescription": "更新内容：\n\n- py/js 热加载 403 未载入修复：重启后旧令牌/旧端口的回环地址自动改写自愈，落盘不再存令牌，文件名带 # 等特殊字符也能载入；JS 重启后首次打开恒语法错误修复；py/js 脚本 UTF-16/GBK 编码自动转码；本地 config 中文/空格文件名可导入。\n- 本地脚本改了刷新立即生效（本地不走脚本缓存）；Candy 里脚本删空后残留站点自动卸载（无权限时不清站）；智能加载同名/大小写撞车不再静默丢站，大写 Py/JS 目录可识别，隐藏/影子文件不误扫。\n\n版本 2.5.53+247。安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n- AltStore / SideStore 更新源：https://github.com/jiaguoliang2022/guoapp/releases/latest/download/altstore.json\n\nWindows：\n- *-windows-x64-setup.exe：安装包，默认安装到当前用户，无需管理员权限；安装时可改为所有用户\n- *-windows-x64.zip：便携版，解压后运行 guoapp.exe；设置、记录、海报缓存和默认下载都保存在程序旁的 userdata 目录，升级时把旧版的 userdata 目录复制过来即可\n\nmacOS：\n- *-macos-universal.dmg：适用于 macOS 12 及以上的 Apple 芯片和 Intel 电脑，打开后拖入 Applications；未经公证，首次打开前在终端执行 xattr -dr com.apple.quarantine /Applications/小果影视.app\n\nLinux：\n- *-linux-x86_64.AppImage：适用于 x86_64 Linux 桌面（glibc 2.35 及以上），赋予执行权限（chmod +x）后运行\n\n国内下载加速：在任意安装包直链前加上镜像前缀即可下载，例如 https://gh-proxy.org/、https://gh-proxy.com/、https://edgeone.gh-proxy.org/、https://ghfast.top/ 。\n\nAndroid 签名证书 SHA-256：14E12D97B465ED08D64BEA5E73A778DEEEFC6AAD40552844DE88B74DA0BA2A2B\n"
+        },
         {
           "version": "2.5.42",
           "date": "2026-12-14T03:34:11Z",
