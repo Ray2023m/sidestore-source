@@ -281,6 +281,15 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "2.5.42",
+          "date": "2026-12-14T03:34:11Z",
+          "downloadURL": "https://github.com/jiaguoliang2022/guoapp/releases/download/app-v2.5.42-236/guoapp-2.5.42%2B236-ios-unsigned.ipa",
+          "size": 58623925,
+          "buildVersion": "236",
+          "minOSVersion": "15.5",
+          "localizedDescription": "更新内容：\n\n- PC/TV 改顶部导航（参考图版式合理化，手机版不动）：左站源胶囊、中间发现/追剧/最近观看/设置导航胶囊、右排行榜/刷一刷/搜索/模糊封面圆钮，左侧栏去掉；首页顶栏重复的站源/搜索等一并收进顶部导航。TV 遥控栏内左右移动切页、按下进内容。平板保留左侧栏。\n- PC 标题栏跟随应用主题：暖黑界面配暖黑标题栏，不再系统浅色一条白；切原版浅色主题时标题栏同步变浅。Windows 标题/边框同色，macOS/Linux 同步深浅。\n- 宽屏详情页选集上方快速选集（1-20/21-40…）改单行横排横滑，不再平铺换行。\n\n版本 2.5.42+236。安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n- AltStore / SideStore 更新源：https://github.com/jiaguoliang2022/guoapp/releases/latest/download/altstore.json\n\nWindows：\n- *-windows-x64-setup.exe：安装包，默认安装到当前用户，无需管理员权限；安装时可改为所有用户\n- *-windows-x64.zip：便携版，解压后运行 guoapp.exe；设置、记录、海报缓存和默认下载都保存在程序旁的 userdata 目录，升级时把旧版的 userdata 目录复制过来即可\n\nmacOS：\n- *-macos-universal.dmg：适用于 macOS 12 及以上的 Apple 芯片和 Intel 电脑，打开后拖入 Applications；未经公证，首次打开前在终端执行 xattr -dr com.apple.quarantine /Applications/小果影视.app\n\nLinux：\n- *-linux-x86_64.AppImage：适用于 x86_64 Linux 桌面（glibc 2.35 及以上），赋予执行权限（chmod +x）后运行\n\n国内下载加速：在任意安装包直链前加上镜像前缀即可下载，例如 https://gh-proxy.org/、https://gh-proxy.com/、https://edgeone.gh-proxy.org/、https://ghfast.top/ 。\n\nAndroid 签名证书 SHA-256：14E12D97B465ED08D64BEA5E73A778DEEEFC6AAD40552844DE88B74DA0BA2A2B\n"
+        },
+        {
           "version": "2.5.41",
           "date": "2026-12-13T23:17:59Z",
           "downloadURL": "https://github.com/jiaguoliang2022/guoapp/releases/download/app-v2.5.41-235/guoapp-2.5.41%2B235-ios-unsigned.ipa",
