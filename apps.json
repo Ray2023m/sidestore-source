@@ -95,6 +95,15 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "1.0.34",
+          "date": "2026-12-15T12:42:01Z",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.34-release/STV-1.0.34b35-unsigned.ipa",
+          "size": 55438470,
+          "buildVersion": "35",
+          "minOSVersion": "16.0",
+          "localizedDescription": "### 更新内容\n\n- **iOS 26/27 顶栏与原生液态玻璃底栏同步修复**：\n  - 修复 `HomeTabBarScrollBinder` / `TopBarScrollCollapseObserver` 重绑滚动视图时状态归零失步导致顶栏偶发卡死隐藏的问题，并将上滑展开阈值对齐原生底栏、增加停滚自动吸附与全链路底栏展开联动（二级页返回、点击收起态 Dock、音乐迷你条展开、回顶等均同步展开顶栏）。\n  - 消除 iOS 26/27 透明安全区占位触发的系统 `UIScrollEdgeEffect` 雾化横带（修复播放音乐时迷你条与底栏之间的发白截断条及顶栏收起后的状态栏模糊重影），并动态提升带音乐/听书迷你条时的底部可滚留白。\n- **插件详情二级列表真分页与上限放开（iOS / Android / Desktop）**：\n  - 将 `detail({ mode: \"list\", items })` 单页条目上限由写死的 `120` 条放宽至 `2000` 条，解决超 120 部作品的合集/标签详情被截断的问题。\n  - 新增真分页支持：请求透传 `page` 与可选游标 `cursor`，返回解析 `hasMore`、`total` / `totalCount`、`nextPage` 与 `nextCursor` / `cursor`，跨页自动去重并内置零新增防死循环保护；旧插件 100% 向后兼容。\n  - 详情页「作品列表」新增触底自动加载更多、加载进度角标（`已加载 M / 共 N 部`）、失败重试与手动「加载更多」交互。\n- **全三端架构瘦身：移除 TVBox 与苹果 CMS / 采集站支持（iOS / Android / Desktop）**：\n  - 完整移除 TVBox（含内置 Python / Spider / Web 嗅探运行时、点播与配置页）及苹果 CMS（MacCMS / 采集站）遗留代码与构建依赖，聚焦原生 `idj1` 插件生态并缩减包体积。\n  - 保留旧版历史记录、收藏及云同步备份的向后解码兼容，确保老用户平滑升级不丢失数据。\n\n---\n- **iOS**：包内版本 1.0.34 build 35（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.34-android（versionCode 134）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：ed0a6bb306088ab73caade76d53acfa3980d131b\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/49536473303\n"
+        },
+        {
           "version": "1.0.31",
           "date": "2026-12-14T14:34:02Z",
           "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.31-release/STV-1.0.31b32-unsigned.ipa",
@@ -289,6 +298,15 @@
       "subtitle": "多端短剧与影视聚合客户端",
       "category": "entertainment",
       "versions": [
+        {
+          "version": "2.5.60",
+          "date": "2026-12-15T16:43:30Z",
+          "downloadURL": "https://github.com/jiaguoliang2022/guoapp/releases/download/app-v2.5.60-254/guoapp-2.5.60%2B254-ios-unsigned.ipa",
+          "size": 59064727,
+          "buildVersion": "254",
+          "minOSVersion": "15.5",
+          "localizedDescription": "更新内容：\n\n开发快照：以下改动未经真机验证，请在手机/TV/PC 实机测试后再确认。\n\n- WebDAV 云同步加回自动同步：启动拉取、切后台/退出上传，时间戳与设备标识防旧云端覆盖新本地，冲突保留本机与云端副本待裁决，手动立即同步/强制上传下载兜底；密码存系统凭据库。备份恢复失败自动回滚，换机迁移 6 位配对码同 Wi-Fi。备份不含视频文件、影视配置地址、py/js、mihomo 订阅与 WebDAV 密码。\n- 傻瓜化：权限延后到用时申请；站源更新静默自动更新，App 更新改非阻塞横幅，更新窗只剩稍后/立即更新（忽略版本在设置关于）；VIP 集直接播只小提示一次；下载默认预选未下载集；底栏/顶栏改「我的」+齿轮直达设置；搜索历史可单删并记住聚合选择；PC 快捷键补 F/倍速/弹幕/Esc 与快捷键表。\n- 删除改撤销：单条历史/取消追剧直接执行可撤销，批量与清空保留确认。\n- 补帧/画质增强在 Exo 下一键切 mpv 并开启；缓冲卡住浮现换线路，竖屏四卡设置换线路；播放失败可复制诊断，诊断可系统分享（已脱敏）。\n- 排行榜榜名与口径取接口原文；补帧实际在播徽标与掉帧自动降级；图片缓存按设备内存分档，低内存盒子自动收紧；下载页可搜索并显示占用。\n\n版本 2.5.60+254。本次先发布安卓手机与电视版，Windows/iOS/macOS/Linux 后补到本 Release。安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid 手机：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备\n- *-x86_64.apk：适用于模拟器\n\nAndroid 电视：\n- guoapp-tv-*-arm64-v8a.apk：电视首选\n- guoapp-tv-*-armeabi-v7a.apk：老电视/盒子\n\n国内下载加速：在任意安装包直链前加上镜像前缀即可下载，例如 https://gh-proxy.org/、https://gh-proxy.com/、https://edgeone.gh-proxy.org/、https://ghfast.top/ 。\n\nAndroid 签名证书 SHA-256：14E12D97B465ED08D64BEA5E73A778DEEEFC6AAD40552844DE88B74DA0BA2A2B\n"
+        },
         {
           "version": "2.5.53",
           "date": "2026-12-14T16:00:06Z",
