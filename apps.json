@@ -14,6 +14,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "2.1.4",
+          "date": "2026-12-17T05:52:12Z",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.4/MoviePilot-2.1.4-ios-unsigned.ipa",
+          "size": 33169167,
+          "buildVersion": "50",
+          "minOSVersion": "17.4",
+          "localizedDescription": "MoviePilot **2.1.4** 同步更新 iOS / iPadOS、Android 与 HarmonyOS NEXT 三端客户端。\n\n### 本版本核心亮点\n\n- **媒体库浏览**。名称排序时，可在右缘点按或拖动字母，直接跳到全库中符合当前筛选的首个条目。中文片名按拼音首字母归组，排序和筛选按媒体库保存。Jellyfin 合集识别需要后端 v3.3.4 或更新版本。全库索引需要包含索引接口改动的后端。 [后端索引改动](https://github.com/jxxghp/MoviePilot/pull/7951)\n- **订阅广场与搜索**。订阅广场触底自动加载下一页，Android 和鸿蒙修复多名称资源搜索提前超时。\n- **智能助手与音乐**。改进历史会话恢复和图片处理，插件音频断流后从当前曲目的播放位置继续读取。\n- **设置与界面**。设置首页新增独立的 GitHub 授权组件，发现、下载、文件、整理和设置首页支持随实例切换语言。移除手机端的通知模板、整理选项和分类策略维护入口。\n- **iOS 播放与鸿蒙通知**。iOS 提供标准及兼容安装包，优化后台播放。鸿蒙接入业务通知，实际推送需要支持 Push Kit 的签名安装。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS 标准包** | `2.1.4` | `MoviePilot-2.1.4-ios-unsigned.ipa` | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| **iOS / iPadOS 兼容包** | `2.1.4` | `MoviePilot-2.1.4-ios-legacy-unsigned.ipa` | iOS / iPadOS 16–17.3，使用 AetherEngine 6.89.1。小组件需 iOS 17，重签时保持 App Groups 一致。 |\n| **Android（推荐）** | `2.1.4` | `MoviePilot-2.1.4-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android（通用）** | `2.1.4` | `MoviePilot-2.1.4-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备、电视盒子与桌面模拟器。 |\n| **HarmonyOS NEXT** | `2.1.4` | `MoviePilot-2.1.4-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）**，供开发者使用 DevEco Studio / 签名工具配置证书后安装至真机或模拟器。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `50`（Android 版本代码 `2010450`，HarmonyOS 版本代码 `2010450`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[2e1a628fe11dfead79b1765ddfd1319d6a62ce2f](https://github.com/jxxghp/MoviePilot-App/commit/2e1a628fe11dfead79b1765ddfd1319d6a62ce2f)。\n"
+        },
+        {
           "version": "2.1.3",
           "date": "2026-12-07T22:46:34Z",
           "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.3/MoviePilot-2.1.3-ios-unsigned.ipa",
@@ -308,6 +317,15 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "2.5.79",
+          "date": "2026-12-17T07:25:25Z",
+          "downloadURL": "https://github.com/jiaguoliang2022/guoapp/releases/download/app-v2.5.79-273/guoapp-2.5.79%2B273-ios-unsigned.ipa",
+          "size": 59174819,
+          "buildVersion": "273",
+          "minOSVersion": "15.5",
+          "localizedDescription": "更新内容：\n\n开发快照：以下改动未经真机验证，请在手机/TV/PC 实机测试后再确认。\n\n- 站源分类重排：type4 在线接口单独归「在线」，不再混进 JS 把 JS 站挤掉；去掉「全部」签（站源多时全量列表加载慢且难找），打开默认落在当前站源所在分类，模块/Python/JS/在线四签常显。\n- 站源弹窗顶部加配置地址输入：粘贴或输入接口地址点「载入」直接换接口，不用进模块页输入；载完自动重开站源列表选新站，失败保留当前接口。\n\n版本 2.5.79+273。本次先发布安卓手机与电视版，Windows/iOS/macOS/Linux 后补到本 Release。安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid 手机：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备\n- *-x86_64.apk：适用于模拟器\n\nAndroid 电视：\n- guoapp-tv-*-arm64-v8a.apk：电视首选\n- guoapp-tv-*-armeabi-v7a.apk：老电视/盒子\n\n国内下载加速：在任意安装包直链前加上镜像前缀即可下载，例如 https://gh-proxy.org/、https://gh-proxy.com/、https://edgeone.gh-proxy.org/、https://ghfast.top/ 。\n\nAndroid 签名证书 SHA-256：14E12D97B465ED08D64BEA5E73A778DEEEFC6AAD40552844DE88B74DA0BA2A2B\n"
+        },
+        {
           "version": "2.5.66",
           "date": "2026-12-16T11:58:47Z",
           "downloadURL": "https://github.com/jiaguoliang2022/guoapp/releases/download/app-v2.5.66-260/guoapp-2.5.66%2B260-ios-unsigned.ipa",
@@ -359,30 +377,6 @@
       },
       "iconURL": "https://raw.githubusercontent.com/jiaguoliang2022/guoapp/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "localizedDescription": "糖果是基于 Flutter 构建的多端影视客户端，支持 iOS、Android、Windows、macOS 与 Linux。内置红果站源，其余站源可通过模块管理安装。上游提供未签名 iOS IPA，安装前需要自行签名。"
-    },
-    {
-      "name": "HentaiPark",
-      "bundleIdentifier": "com.hentaipark.hentaiPark",
-      "developerName": "drdon1234",
-      "subtitle": "成人内容聚合客户端（18+）",
-      "category": "entertainment",
-      "versions": [
-        {
-          "version": "0.15.6",
-          "date": "2026-12-05T19:42:57Z",
-          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
-          "size": 18053575,
-          "buildVersion": "87",
-          "minOSVersion": "15.0",
-          "localizedDescription": "中文\n新功能\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\n修复\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\n插件更新\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\n\n仅限成年人（18+），并须遵守所在地法律。IPA 为未签名包，安装前需要自行签名。"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      },
-      "iconURL": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/v0.15.6/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
-      "localizedDescription": "HentaiPark 是面向成年人的 18+ 内容聚合客户端，支持跨站检索、阅读、观看与收藏。内容来自第三方站点；仅限成年人在当地法律允许的范围内使用。上游 IPA 未签名，安装前需要自行签名。"
     }
   ]
 }
