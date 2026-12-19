@@ -317,6 +317,15 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "2.5.98",
+          "date": "2026-12-19T07:03:07Z",
+          "downloadURL": "https://github.com/jiaguoliang2022/guoapp/releases/download/app-v2.5.98-292/guoapp-2.5.98%2B292-ios-unsigned.ipa",
+          "size": 59290154,
+          "buildVersion": "292",
+          "minOSVersion": "15.5",
+          "localizedDescription": "更新内容：\n\n开发快照：以下改动未经真机验证，请在手机/TV/PC 实机测试后再确认。\n\n- 稳定性/性能：海报栅格键计算由平方级改线性，刷得越多越不卡；封面失败重试走限流排队与去重、异常兜底，不再一屏并发重试；TMDB 封面与音乐搜索响应加大小上限，防低内存盒子被异常大响应挤爆。\n- TV 焦点残留：分类/搜索加载失败的页脚「重试」六键可达（末行下键落重试、上键回末行、重试后焦点回网格）；听剧/预约/观看统计/手机遥控四页接遥控页键与首焦、空态有落点，统计纯展示段可逐段滚到底；设置搜索框空查询右键显式进详情恢复位；方向键先滚再找失败时焦点滚回屏内，焦点环不再滚出屏外；未知触摸判据不再吞盒子方向键。\n- 功能闭环：外观补「发现页显示横幅卡片」开关（此前搜得到改不了），搜索索引删不生效的纯黑/跟随取色承诺，设置搜索按平台/形态过滤不再出现点进去没有的项；同步页覆盖上传去重（损坏时才出现第二个入口）；重置全部设置补漏四项并明说 WebDAV 自动同步配置保留；播放偏好脏值容错，TV 恢复备份列表放宽到 100 条。\n- 手机/PC 界面不动，TV 设置版式不变、功能不删。本次全端发布。\n\n版本 2.5.98+292。安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n- AltStore / SideStore 更新源：https://github.com/jiaguoliang2022/guoapp/releases/latest/download/altstore.json\n\nWindows：\n- *-windows-x64-setup.exe：安装包，默认安装到当前用户，无需管理员权限；安装时可改为所有用户\n- *-windows-x64.zip：便携版，解压后运行 guoapp.exe；设置、记录、海报缓存和默认下载都保存在程序旁的 userdata 目录，升级时把旧版的 userdata 目录复制过来即可\n\nmacOS：\n- *-macos-universal.dmg：适用于 macOS 12 及以上的 Apple 芯片和 Intel 电脑，打开后拖入 Applications；未经公证，首次打开前在终端执行 xattr -dr com.apple.quarantine /Applications/小果影视.app\n\nLinux：\n- *-linux-x86_64.AppImage：适用于 x86_64 Linux 桌面（glibc 2.35 及以上），赋予执行权限（chmod +x）后运行\n\n国内下载加速：在任意安装包直链前加上镜像前缀即可下载，例如 https://gh-proxy.org/、https://gh-proxy.com/、https://edgeone.gh-proxy.org/、https://ghfast.top/ 。\n\nAndroid 签名证书 SHA-256：14E12D97B465ED08D64BEA5E73A778DEEEFC6AAD40552844DE88B74DA0BA2A2B\n"
+        },
+        {
           "version": "2.5.88",
           "date": "2026-12-18T07:59:07Z",
           "downloadURL": "https://github.com/jiaguoliang2022/guoapp/releases/download/app-v2.5.88-282/guoapp-2.5.88%2B282-ios-unsigned.ipa",
