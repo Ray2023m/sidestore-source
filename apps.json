@@ -317,6 +317,15 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "2.6.7",
+          "date": "2026-12-20T08:02:49Z",
+          "downloadURL": "https://github.com/jiaguoliang2022/guoapp/releases/download/app-v2.6.7-301/guoapp-2.6.7%2B301-ios-unsigned.ipa",
+          "size": 59533182,
+          "buildVersion": "301",
+          "minOSVersion": "15.5",
+          "localizedDescription": "更新内容：\n\n开发快照：以下改动未经真机验证，请在手机/TV/PC 实机测试后再确认。\n\n- TV 发现细节对齐糖葫芦：侧栏改窄栏（图标上文字下、选中红色图标红字，去白色大胶囊），顶栏站源下拉+筛选/排行榜/批量/搜索四图标，筛选接站源筛选组与本地状态排序，批量追剧真实落盘，分类红胶囊、5 列大海报、卡片更多菜单/集数徽标/类型标签，新剧日历入口保留。排行榜改单行榜单胶囊横滚+海报栅格+TOP 角标+真实评分收藏原文，列表/栅格可切换记住。下载页补全部/已保留视频页签、搜索计数空态、筛选弹窗、批量五动作、更多菜单四项，保留合并签。\n- 豆包模拟器两轮验证逐条复现修复：详情/播放/设置/站源/分类/统计返回键一次退页（面板弹窗先关层、未保存先确认），播放右键移焦不再快进关条，详情左端续左栏，首页还焦回源海报不退侧栏，侧栏首键不吞、焦点与选中同步，全部滑杆上下移焦左右调值左端回左栏，追剧进入有首焦且栅格密度对齐，日历移焦不改选中确认才切、默认段正确。\n- TV 版式按真机盒子分辨率适配：侧栏与栅格用比例加钳制，720p/1080p/4K 不同 density 下占比列数卡宽合理，留 overscan 安全边距，720p 焦点白边可见。设置内容仍用糖果自己的，手机/PC 不动，功能不删。模拟器空格与回车都等同 OK、ESC 等同返回；真机六键闭环，菜单键仅快捷。本次全端发布。\n\n版本 2.6.7+301。安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n- AltStore / SideStore 更新源：https://github.com/jiaguoliang2022/guoapp/releases/latest/download/altstore.json\n\nWindows：\n- *-windows-x64-setup.exe：安装包，默认安装到当前用户，无需管理员权限；安装时可改为所有用户\n- *-windows-x64.zip：便携版，解压后运行 guoapp.exe；设置、记录、海报缓存和默认下载都保存在程序旁的 userdata 目录，升级时把旧版的 userdata 目录复制过来即可\n\nmacOS：\n- *-macos-universal.dmg：适用于 macOS 12 及以上的 Apple 芯片和 Intel 电脑，打开后拖入 Applications；未经公证，首次打开前在终端执行 xattr -dr com.apple.quarantine /Applications/小果影视.app\n\nLinux：\n- *-linux-x86_64.AppImage：适用于 x86_64 Linux 桌面（glibc 2.35 及以上），赋予执行权限（chmod +x）后运行\n\n国内下载加速：在任意安装包直链前加上镜像前缀即可下载，例如 https://gh-proxy.org/、https://gh-proxy.com/、https://edgeone.gh-proxy.org/、https://ghfast.top/ 。\n\nAndroid 签名证书 SHA-256：14E12D97B465ED08D64BEA5E73A778DEEEFC6AAD40552844DE88B74DA0BA2A2B\n"
+        },
+        {
           "version": "2.5.98",
           "date": "2026-12-19T07:03:07Z",
           "downloadURL": "https://github.com/jiaguoliang2022/guoapp/releases/download/app-v2.5.98-292/guoapp-2.5.98%2B292-ios-unsigned.ipa",
