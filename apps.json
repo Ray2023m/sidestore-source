@@ -104,6 +104,15 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "1.0.37",
+          "date": "2026-12-20T19:11:12Z",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.37-release/STV-1.0.37b38-unsigned.ipa",
+          "size": 55802529,
+          "buildVersion": "38",
+          "minOSVersion": "16.0",
+          "localizedDescription": "### 更新内容\n\n- **新增 RSS 阅读与工具平台能力（Android / PC Desktop）**：\n  - 支持订阅 RSS / Atom 源、导入导出 OPML 及 `idj1` 阅读插件，提供分组筛选、未读/星标/稍后阅读状态管理、全文正文提取与跨端同步。\n  - 新增工具库、工具市场与结构化组件引擎，支持 JSON/HTML Recipe 配方工具、原生多步工具、流式输出与受控网页工具，并补齐桌面端 Atom 自闭合标签解析、全量标记已读及跳转深度/超时网络安全策略。\n- **Android 核心能力与体验升级**：\n  - 新增外观三档主题（跟随系统 / 浅色 / 深色）、成人频道/漫画/黄果细粒度门控与片源设备鉴权锁、漫画双指缩放与离线缓存、小说 TTS 朗读与自定义字体下载、长视频下集预取、插件权限变更提示与完整性校验、无障碍标签支持。\n  - 完整保留 Telegram / TDLib 频道能力，修复「继续观看 · 全部」入口失效、7 标签底栏间距、封面加载失败兜底占位与 WebDAV 副标题换行等细节问题。\n- **iOS 体验与稳定性修复**：\n  - 支持本地批量多选导入 `.idjplugin` / `.m3u` 插件（自动按插件 ID 去重取新版本并隔离坏文件）（#152）。\n  - 修复红果云端收藏在本地清空后手动同步无法恢复的问题，并在收藏页补齐自动同步与下拉强制刷新（#131）。\n  - 优化 Telegram 频道编辑排序模式并新增一键置顶，解决长列表拖动卡顿（#141）。\n  - 包含此前合入的 iOS 外挂字幕挂载（#148）、HLS 内嵌 `data:` 子清单与快进取消上游下载（#149）以及搜索栏失焦与转场修复（#144 / #146）。\n- **桌面端播放体验升级**：\n  - 新增「桌面全屏（保留系统任务栏）」模式（快捷键 `W` / `Esc` 或工具栏按钮切换，退出自动恢复原最大化状态）（#142），并在沉浸全屏顶栏补齐切季入口（#133）。\n\n---\n- **iOS**：包内版本 1.0.37 build 38（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.37-android（versionCode 137）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：f5ebe115758bd78c87caee4da7492dc759cf4ab9\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/50663515291\n"
+        },
+        {
           "version": "1.0.36",
           "date": "2026-12-16T11:47:10Z",
           "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.36-release/STV-1.0.36b37-unsigned.ipa",
@@ -316,6 +325,15 @@
       "subtitle": "多端短剧与影视聚合客户端",
       "category": "entertainment",
       "versions": [
+        {
+          "version": "2.6.9",
+          "date": "2026-12-20T11:09:58Z",
+          "downloadURL": "https://github.com/jiaguoliang2022/guoapp/releases/download/app-v2.6.9-303/guoapp-2.6.9%2B303-ios-unsigned.ipa",
+          "size": 59595378,
+          "buildVersion": "303",
+          "minOSVersion": "15.5",
+          "localizedDescription": "更新内容：\n\n开发快照：以下改动未经真机验证，请在手机/TV/PC 实机测试后再确认。\n\n- TV 配置地址扫码首选：站源弹窗与影视配置页新增显眼「扫码输入」，电视显示二维码，手机连同一 Wi-Fi 扫开页面粘贴 json 接口地址发送，电视自动载入并在两边显示结果，失败写明原因可重试、已输入不丢；模块地址、mihomo 订阅、WebDAV 地址复用同一扫码输入填入后电视确认。令牌一次性、5 分钟过期可刷新、成功立即失效、关弹窗旧码作废，仅局域网可用；遥控内置键盘保留兜底，历史地址与粘贴照常。设置内容仍用糖果自己的，手机/PC 不动，功能不删；模拟器空格与回车都等同 OK、ESC 等同返回，真机六键闭环，菜单键仅快捷。本次全端发布。\n\n版本 2.6.9+303。本次先发布安卓手机与电视版，Windows/iOS/macOS/Linux 后补到本 Release。安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid 手机：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备\n- *-x86_64.apk：适用于模拟器\n\nAndroid 电视：\n- guoapp-tv-*-arm64-v8a.apk：电视首选\n- guoapp-tv-*-armeabi-v7a.apk：老电视/盒子\n\n国内下载加速：在任意安装包直链前加上镜像前缀即可下载，例如 https://gh-proxy.org/、https://gh-proxy.com/、https://edgeone.gh-proxy.org/、https://ghfast.top/ 。\n\nAndroid 签名证书 SHA-256：14E12D97B465ED08D64BEA5E73A778DEEEFC6AAD40552844DE88B74DA0BA2A2B\n"
+        },
         {
           "version": "2.6.7",
           "date": "2026-12-20T08:02:49Z",
