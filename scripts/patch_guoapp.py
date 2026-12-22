@@ -106,8 +106,17 @@ def open_issue(title: str, body: str) -> None:
     print(f"Opened issue: {title}")
 
 
+APP_NAME = "Aurora Play"
+ICON_PATH = Path(__file__).resolve().parents[1] / "assets" / "aurora-play-icon.png"
+ICON_FILES = {
+    "Payload/Runner.app/AppIcon60x60@2x.png",
+    "Payload/Runner.app/AppIcon76x76@2x~ipad.png",
+}
+
+
 def patch_ipa(src: Path, dst: Path) -> None:
     counts: dict[bytes, int] = {}
+    icon = ICON_PATH.read_bytes() if ICON_PATH.exists() else None
     with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
         for item in zin.infolist():
             data = zin.read(item.filename)
@@ -117,6 +126,22 @@ def patch_ipa(src: Path, dst: Path) -> None:
                     if n:
                         counts[old] = counts.get(old, 0) + n
                         data = data.replace(old, new)
+            elif item.filename == "Payload/Runner.app/Info.plist":
+                info = plistlib.loads(data)
+                info["CFBundleDisplayName"] = APP_NAME
+                info["CFBundleName"] = APP_NAME
+                primary = info.get("CFBundleIcons", {}).get("CFBundlePrimaryIcon", {})
+                # Drop the asset-catalog icon reference so iOS uses the
+                # loose AppIcon png files replaced below.
+                primary.pop("CFBundleIconName", None)
+                data = plistlib.dumps(info)
+            elif item.filename.endswith(".lproj/InfoPlist.strings"):
+                strings = plistlib.loads(data)
+                if "CFBundleDisplayName" in strings:
+                    strings["CFBundleDisplayName"] = APP_NAME
+                    data = plistlib.dumps(strings)
+            elif icon and item.filename in ICON_FILES:
+                data = icon
             zout.writestr(item, data)
     for old, _ in PATCHES:
         if counts.get(old, 0) != 1:
