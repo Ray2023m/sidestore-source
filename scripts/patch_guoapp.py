@@ -18,6 +18,7 @@ import os
 import plistlib
 import re
 import sys
+import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -187,7 +188,7 @@ def main() -> int:
             ),
         },
     )
-    upload_url = created["upload_url"].split("{")[0] + f"?name={patched_name}"
+    upload_url = created["upload_url"].split("{")[0] + "?name=" + urllib.parse.quote(patched_name)
     req = urllib.request.Request(upload_url, data=dst.read_bytes(), method="POST")
     req.add_header("Authorization", f"Bearer {TOKEN}")
     req.add_header("Content-Type", "application/octet-stream")
