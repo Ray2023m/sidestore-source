@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build an AltSource-compatible apps.json using upstream IPA URLs only."""
+"""Build an AltSource-compatible apps.json using upstream IPA URLs only.
+
+Patched guoapp assets use clean asset names without plus signs.
+"""
 from __future__ import annotations
 
 import json
