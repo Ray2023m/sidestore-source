@@ -193,7 +193,7 @@ def main() -> int:
 
     work = Path(os.getenv("RUNNER_TEMP", "/tmp"))
     src = work / asset["name"]
-    patched_name = asset["name"].replace("-ios-unsigned.ipa", "-ios-fakeip-patched.ipa")
+    patched_name = asset["name"].replace("-ios-unsigned.ipa", "-ios-fakeip-patched.ipa").replace("+", "-")
     dst = work / patched_name
     print(f"Downloading {asset['browser_download_url']}")
     download(asset["browser_download_url"], src)

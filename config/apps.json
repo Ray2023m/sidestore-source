@@ -120,7 +120,7 @@
       "developerName": "jiaguoliang2022",
       "repo": "Ray2023m/sidestore-source",
       "asset_patterns": [
-        "(?i)^guoapp-[0-9.+]+-ios-fakeip-patched\\.ipa$"
+        "(?i)^guoapp-[0-9.-]+-ios-fakeip-patched\\.ipa$"
       ],
       "exclude_patterns": [],
       "iconURL": "https://raw.githubusercontent.com/Ray2023m/sidestore-source/main/assets/aurora-play-icon.png",
