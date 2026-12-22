@@ -3,7 +3,7 @@ name: Patch guoapp fake-ip
 on:
   schedule:
     # Daily, shortly before the source sync workflow (02:17 UTC).
-    - cron: "7 2 * * *"
+    - cron: "7 */2 * * *"
   workflow_dispatch:
   push:
     paths:
