@@ -63,6 +63,10 @@ def download(url: str, dest: Path) -> None:
 
 def latest_upstream() -> tuple[dict, dict]:
     releases = api("GET", f"/repos/{UPSTREAM}/releases?per_page=30")
+    def version_key(release):
+        nums = re.findall(r"\d+", release.get("tag_name", ""))
+        return tuple(int(n) for n in nums)
+    releases.sort(key=version_key, reverse=True)
     for release in releases:
         if release.get("draft") or release.get("prerelease"):
             continue
