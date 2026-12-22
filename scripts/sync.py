@@ -42,6 +42,12 @@ def github_release(
         raise ValueError(f"Invalid GitHub repo: {repo}")
     url = f"https://api.github.com/repos/{repo}/releases?per_page=100"
     releases = json.loads(request(url, api=True))
+    # Upstream sometimes publishes an older version after a newer one;
+    # pick by version numbers in the tag, not publication order.
+    releases.sort(
+        key=lambda r: tuple(int(n) for n in re.findall(r"\d+", r.get("tag_name", ""))),
+        reverse=True,
+    )
     for release in releases:
         if release.get("draft") or bool(release.get("prerelease")) != include_prereleases:
             continue
