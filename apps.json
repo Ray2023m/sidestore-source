@@ -345,6 +345,15 @@
       "versions": [
         {
           "version": "2.6.10",
+          "date": "2026-12-22T03:19:07Z",
+          "downloadURL": "https://github.com/Ray2023m/sidestore-source/releases/download/guoapp-app-v2.6.10-304-fakeip/guoapp-2.6.10-304-ios-fakeip-patched.ipa",
+          "size": 60757958,
+          "buildVersion": "304",
+          "minOSVersion": "15.5",
+          "localizedDescription": "基于上游 jiaguoliang2022/guoapp app-v2.6.10-304 的 iOS 未签名包，二进制补丁放行 fake-ip 地址段（198.18.0.0/15、2001:2::/48），其余内容与上游一致。安装前需自行签名。\n\n上游 Release: https://github.com/jiaguoliang2022/guoapp/releases/tag/app-v2.6.10-304"
+        },
+        {
+          "version": "2.6.10",
           "date": "2026-12-22T03:00:59Z",
           "downloadURL": "https://github.com/Ray2023m/sidestore-source/releases/download/guoapp-app-v2.6.10-304-fakeip/guoapp-2.6.10%2B304-ios-fakeip-patched.ipa",
           "size": 60757958,
