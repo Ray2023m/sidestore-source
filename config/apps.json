@@ -116,16 +116,16 @@
     {
       "enabled": true,
       "source": "github_release",
-      "name": "糖果",
+      "name": "Aurora Play",
       "developerName": "jiaguoliang2022",
-      "repo": "jiaguoliang2022/guoapp",
+      "repo": "Ray2023m/sidestore-source",
       "asset_patterns": [
-        "(?i)^guoapp-[0-9.]+\\+[0-9]+-ios-unsigned\\.ipa$"
+        "(?i)^guoapp-[0-9.]+\\+[0-9]+-ios-fakeip-patched\\.ipa$"
       ],
       "exclude_patterns": [],
-      "iconURL": "https://raw.githubusercontent.com/jiaguoliang2022/guoapp/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
-      "localizedDescription": "糖果是基于 Flutter 构建的多端影视客户端，支持 iOS、Android、Windows、macOS 与 Linux。内置红果站源，其余站源可通过模块管理安装。上游提供未签名 iOS IPA，安装前需要自行签名。",
-      "subtitle": "多端短剧与影视聚合客户端",
+      "iconURL": "https://raw.githubusercontent.com/Ray2023m/sidestore-source/main/assets/aurora-play-icon.png",
+      "localizedDescription": "Aurora Play：基于上游 jiaguoliang2022/guoapp 未签名 IPA 的补丁版，模块在代理 fake-ip 模式下可正常访问，其余与上游一致。安装前需要自行签名。",
+      "subtitle": "Aurora Play · patched build",
       "category": "entertainment"
     }
   ]
