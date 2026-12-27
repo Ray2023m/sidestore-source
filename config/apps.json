@@ -124,7 +124,7 @@
       ],
       "exclude_patterns": [],
       "iconURL": "https://raw.githubusercontent.com/jiaguoliang2022/guoapp/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
-      "localizedDescription": "糖果：上游 jiaguoliang2022/guoapp 未签名 IPA 原版，上游已原生放行 IPv4 fake-ip。安装前需要自行签名。",
+      "localizedDescription": "糖果 iOS 客户端。上游发布的是未签名 IPA，安装前需要自行签名。",
       "subtitle": "糖果 iOS 客户端",
       "category": "entertainment"
     }

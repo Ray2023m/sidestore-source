@@ -404,7 +404,7 @@
           "size": 59935797,
           "buildVersion": "317",
           "minOSVersion": "15.5",
-          "localizedDescription": "更新内容：\n\n- type4 接口兼容修复：接口在公网 IP+非标准端口上（如自建 t4 服务）时，开代理后整站加载失败（报「动态域名不能使用 IP 地址」）已修复，公网 IP 正常放行、私网仍拦截；浏览器指纹请求同类一并修。\n- 并发请求不再整页报错：导入大配置后首页/继续观看/预载叠加冲过并发上限时改为排队等待，不再回「正在处理的请求较多，请稍后重试」。\n- 错误提示看得懂：网络错误去掉长 URL 只留站名与原因，关键原因不再被截断；错误全文可长按复制。\n- api_site 配置格式兼容：采集站列表（name/api/detail/paichu）可直接导入转 type1 站，排除分类生效、重复站去重、AV 站默认不预选。此前导入这种格式整份失败。\n- 海报防盗链修复：海报地址带的 @Referer/@User-Agent 等后缀头此前被剥掉丢弃，py/模块站防盗链图不显示；现在解析保留并优先带上。本次全端发布。\n\n版本 2.6.23+317。安装包内置红果站源，其余站源在 设置 › 站源 › 模块管理 的模块商店安装。\n\nAndroid：\n- *-arm64-v8a.apk：适用于较新的安卓设备\n- *-armeabi-v7a.apk：适用于较老的安卓设备，电视推荐使用此版本\n- *-x86_64.apk：适用于模拟器\n\niOS：\n- *-ios-unsigned.ipa：未签名 IPA，可用相关工具安装\n- AltStore / SideStore 更新源：https://github.com/jiaguoliang2022/guoapp/releases/latest/download/altstore.json\n\nWindows：\n- *-windows-x64-setup.exe：安装包，默认安装到当前用户，无需管理员权限；安装时可改为所有用户\n- *-windows-x64.zip：便携版，解压后运行 guoapp.exe；设置、记录、海报缓存和默认下载都保存在程序旁的 userdata 目录，升级时把旧版的 userdata 目录复制过来即可\n\nmacOS：\n- *-macos-universal.dmg：适用于 macOS 12 及以上的 Apple 芯片和 Intel 电脑，打开后拖入 Applications；未经公证，首次打开前在终端执行 xattr -dr com.apple.quarantine /Applications/小果影视.app\n\nLinux：\n- *-linux-x86_64.AppImage：适用于 x86_64 Linux 桌面（glibc 2.35 及以上），赋予执行权限（chmod +x）后运行\n\n国内下载加速：在任意安装包直链前加上镜像前缀即可下载，例如 https://gh-proxy.org/、https://gh-proxy.com/、https://edgeone.gh-proxy.org/、https://ghfast.top/ 。\n\nAndroid 签名证书 SHA-256：14E12D97B465ED08D64BEA5E73A778DEEEFC6AAD40552844DE88B74DA0BA2A2B\n"
+          "localizedDescription": "上游原版 2.6.23+317。type4 接口兼容修复、并发请求排队、海报防盗链修复等。安装前需自行签名。"
         }
       ],
       "appPermissions": {
@@ -412,7 +412,7 @@
         "privacy": {}
       },
       "iconURL": "https://raw.githubusercontent.com/jiaguoliang2022/guoapp/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
-      "localizedDescription": "糖果：上游 jiaguoliang2022/guoapp 未签名 IPA 原版，上游已原生放行 IPv4 fake-ip。安装前需要自行签名。"
+      "localizedDescription": "糖果 iOS 客户端。上游发布的是未签名 IPA，安装前需要自行签名。"
     }
   ]
 }
