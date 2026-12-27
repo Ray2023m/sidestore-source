@@ -118,14 +118,14 @@
       "source": "github_release",
       "name": "Aurora Play",
       "developerName": "jiaguoliang2022",
-      "repo": "Ray2023m/sidestore-source",
+      "repo": "jiaguoliang2022/guoapp",
       "asset_patterns": [
-        "(?i)^guoapp-[0-9.-]+-ios-fakeip-patched\\.ipa$"
+        "(?i)^guoapp-[0-9.]+\\+[0-9]+-ios-unsigned\\.ipa$"
       ],
       "exclude_patterns": [],
       "iconURL": "https://raw.githubusercontent.com/Ray2023m/sidestore-source/main/assets/aurora-play-icon.png",
-      "localizedDescription": "Aurora Play：基于上游 jiaguoliang2022/guoapp 未签名 IPA 的补丁版，模块在代理 fake-ip 模式下可正常访问，其余与上游一致。安装前需要自行签名。",
-      "subtitle": "Aurora Play · patched build",
+      "localizedDescription": "Aurora Play：上游 jiaguoliang2022/guoapp 未签名 IPA 原版，上游已原生放行 IPv4 fake-ip。安装前需要自行签名。",
+      "subtitle": "Aurora Play iOS 客户端",
       "category": "entertainment"
     }
   ]
