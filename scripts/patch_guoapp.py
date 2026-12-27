@@ -3,8 +3,11 @@
 entries, and publish it as a release in this repository.
 
 Safety gates (any failure aborts without publishing):
-1. The two blacklist prefix strings must each occur exactly once in the
-   app binary, and must be gone after patching.
+1. The IPv6 blacklist prefix must occur exactly once in the app binary
+   and be gone after patching. The IPv4 fake-ip prefix must still occur
+   exactly once: since app-v2.6.15-309 upstream natively allows
+   198.18.0.0/15 for domain-resolution results (validateResolvedAddr),
+   so it must NOT be patched away.
 2. If upstream changed any of the network-validation source files since
    the last patched release, stop and open an issue for manual review
    instead of publishing a package whose patch may no longer be valid.
@@ -29,7 +32,15 @@ TOKEN = os.getenv("GITHUB_TOKEN", "")
 TAG_PREFIX = "guoapp-"
 TAG_SUFFIX = "-fakeip"
 ASSET_RE = re.compile(r"^guoapp-[0-9.]+\+[0-9]+-ios-unsigned\.ipa$", re.I)
-PATCHES = [(b"198.18.0.0/15", b"198.20.0.0/15"), (b"2001::/32", b"2002::/16")]
+# Upstream natively allows IPv4 fake-ip (198.18.0.0/15) for resolved
+# domains since app-v2.6.15-309; only the IPv6 prefix still needs patching.
+PATCHES = [(b"2001::/32", b"2002::/16")]
+EXPECTED_PRESENT = [b"198.18.0.0/15"]
+# Guarded-file changes already reviewed by hand (2026-12-27): upstream
+# added validateResolvedAddr/fakeIPNetwork native IPv4 fake-ip support
+# and public-IP target validation. Publishing these tags is allowed;
+# any later guarded change still pauses for review.
+REVIEWED_GUARDED_TAGS = {"app-v2.6.23-317"}
 GUARDED_FILES = {
     "native/core/network_dns_addresses.go",
     "native/core/network_dns.go",
@@ -158,6 +169,13 @@ def patch_ipa(src: Path, dst: Path) -> None:
     for old, _ in PATCHES:
         if old in runner:
             raise SystemExit(f"Patch gate failed: {old.decode()} still present after patch")
+    for present in EXPECTED_PRESENT:
+        if runner.count(present) != 1:
+            raise SystemExit(
+                f"Patch gate failed: {present.decode()} occurred "
+                f"{runner.count(present)} time(s) after patch, expected exactly 1 "
+                "(upstream native fake-ip support). Not publishing."
+            )
     if info.get("CFBundleIdentifier") != EXPECTED_BUNDLE:
         raise SystemExit(f"Patch gate failed: bundle id {info.get('CFBundleIdentifier')}")
     print(
@@ -178,6 +196,9 @@ def main() -> int:
     if existing:
         previous_upstream = upstream_tag_of(existing[0])
         changed = guarded_files_changed(previous_upstream, upstream_tag)
+        if changed and upstream_tag in REVIEWED_GUARDED_TAGS:
+            print(f"Guarded files changed {changed} but {upstream_tag} was manually reviewed; proceeding")
+            changed = []
         if changed:
             title = f"guoapp {upstream_tag}: 上游网络校验代码已变更，补丁暂停发布"
             body = (
@@ -207,7 +228,7 @@ def main() -> int:
             "name": f"糖果 {upstream_tag} (fake-ip 补丁版)",
             "body": (
                 f"基于上游 {UPSTREAM} {upstream_tag} 的 iOS 未签名包，"
-                "二进制补丁放行 fake-ip 地址段（198.18.0.0/15、2001:2::/48），"
+                "上游已原生放行 IPv4 fake-ip（198.18.0.0/15），二进制补丁放行 IPv6 fake-ip 地址段（2001::/32），"
                 "其余内容与上游一致。安装前需自行签名。\n\n"
                 f"上游 Release: {release['html_url']}"
             ),
