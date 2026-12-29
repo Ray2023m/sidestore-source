@@ -127,6 +127,22 @@
       "localizedDescription": "糖果 iOS 客户端。上游发布的是未签名 IPA，安装前需要自行签名。",
       "subtitle": "糖果 iOS 客户端",
       "category": "entertainment"
+    },
+    {
+      "enabled": true,
+      "source": "github_release",
+      "name": "哔帆",
+      "developerName": "CKopoer",
+      "repo": "CKopoer/BiliSail",
+      "asset_patterns": [
+        "(?i)^BiliSail-[0-9.]+\\+[0-9]+-ios-arm64-unsigned\\.ipa$"
+      ],
+      "exclude_patterns": [],
+      "iconURL": "https://ckopoer.github.io/BiliSail/icon.png",
+      "localizedDescription": "哔帆（BiliSail）是开源跨平台 Bilibili 第三方客户端，支持视频、番剧、直播和课程播放，提供弹幕、字幕、播放队列与离线下载。上游发布未签名 IPA，安装前需要自行签名。",
+      "subtitle": "跨平台 Bilibili 第三方客户端",
+      "category": "entertainment",
+      "tintColor": "#EF547D"
     }
   ]
 }
