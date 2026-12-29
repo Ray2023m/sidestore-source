@@ -14,6 +14,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "2.2.2",
+          "date": "2026-12-28T23:56:38Z",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.2/MoviePilot-2.2.2-ios-unsigned.ipa",
+          "size": 34812597,
+          "buildVersion": "61",
+          "minOSVersion": "17.4",
+          "localizedDescription": "MoviePilot **2.2.2** 更新手机、平板与电视的媒体库浏览和连接体验。\n\n### 本次更新\n\n- 发现页与媒体库可从右上角切换媒体来源，支持在已配置的存储实例中为本地媒体库分配目录。电视端可从发现详情直接打开当前成员已入库的作品。\n- 手机端简化登录页。电视端记住手动登录凭据，方便下次连接。\n- 修复 Android 媒体库详情、切集手势和电视配对超时问题。Android TV 通用包支持 Android 9。\n- 更新 Apple TV 应用图标与顶部货架图片，修复鸿蒙部分分库在来源切换菜单中不显示的问题。\n\n### 安装包说明\n\n| 平台 | 版本 | 产物文件 | 适用设备与安装说明 |\n| :--- | :--- | :--- | :--- |\n| **iOS / iPadOS 标准包** | `2.2.2` | `MoviePilot-2.2.2-ios-unsigned.ipa` | iOS / iPadOS 17.4+，使用 AetherEngine 7.83.1。下载后重签安装。 |\n| **iOS / iPadOS 兼容包** | `2.2.2` | `MoviePilot-2.2.2-ios-legacy-unsigned.ipa` | iOS / iPadOS 16–17.3，使用 AetherEngine 6.89.1。小组件需 iOS 17，重签时保持 App Groups 一致。 |\n| **Apple TV（tvOS）** | `2.2.2` | `MoviePilot-2.2.2-tvos-unsigned.ipa` | tvOS 17.4+，使用 AetherEngine 7.83.1，含 Top Shelf 扩展。下载后重签安装，重签时保持 App Groups（`group.com.moviepilot.app.tv`）一致。 |\n| **Android 手机/平板（推荐）** | `2.2.2` | `MoviePilot-2.2.2-android-arm64-v8a.apk` | 适用于绝大多数现代 64 位 ARM 手机与平板（**Android 10 / API 29+**），体积更小，可直接安装。 |\n| **Android 手机/平板（通用）** | `2.2.2` | `MoviePilot-2.2.2-android-universal.apk` | 同时包含 `arm64-v8a`、`armeabi-v7a` 与 `x86_64` 架构，兼容 32 位旧设备与桌面模拟器。 |\n| **Android TV（推荐）** | `2.2.2` | `MoviePilot-2.2.2-android-tv-arm64-v8a.apk` | 独立电视端（`com.moviepilot.app.tv`），适用于 64 位 ARM Android TV / 智能电视与主流电视盒子（**Android 9+**），内置 MPV 4K 硬解与遥控器焦点体验。 |\n| **Android TV（通用）** | `2.2.2` | `MoviePilot-2.2.2-android-tv-universal.apk` | 独立电视端多架构通用包（`arm64-v8a` / `armeabi-v7a` / `x86_64`），兼容 32 位电视盒子与 x86 电视设备。 |\n| **HarmonyOS NEXT（手机/平板）** | `2.2.2` | `MoviePilot-2.2.2-harmony-unsigned.hap` | 适用于 **HarmonyOS NEXT（API 12+）** 手机与平板，供开发者配置签名后安装至真机或模拟器。 |\n| **HarmonyOS NEXT 智慧屏（TV）** | `2.2.2` | `MoviePilot-2.2.2-harmony-tv-unsigned.hap` | 独立鸿蒙智慧屏大屏客户端（`deviceTypes: [\"tv\"]`），支持自动解码、强制软解与全屏歌词，供配置签名后安装至鸿蒙智慧屏。 |\n\nRelease 同时提供统一校验文件 `SHA256SUMS`。本次发布的内部构建号为 `61`（Android 版本代码 `2020261`，HarmonyOS 版本代码 `2020261`）。\n\n原生通行密钥还要求最终签名与官方域名关联一致：iOS 公开 IPA 仍需正式重签，个人重签不自动继承官方 Associated Domains；Android 需支持通行密钥的凭据提供方；HarmonyOS 原生认证需 6.0 / API 20+。HarmonyOS 应用市场版审核状态独立于 GitHub 构建和发布。\n\n构建源码：[1a1c7533f87d50e16d55ca64eb10a7148fbb9e93](https://github.com/jxxghp/MoviePilot-App/commit/1a1c7533f87d50e16d55ca64eb10a7148fbb9e93)。\n"
+        },
+        {
           "version": "2.2.1",
           "date": "2026-12-27T11:46:45Z",
           "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.1/MoviePilot-2.2.1-ios-unsigned.ipa",
@@ -139,6 +148,15 @@
       "subtitle": "多源短剧、视频与漫画聚合播放器",
       "category": "entertainment",
       "versions": [
+        {
+          "version": "1.0.39",
+          "date": "2026-12-29T06:40:08Z",
+          "downloadURL": "https://github.com/my-name-is-alan/iDuanJu/releases/download/v1.0.39-release/STV-1.0.39b40-unsigned.ipa",
+          "size": 55899346,
+          "buildVersion": "40",
+          "minOSVersion": "16.0",
+          "localizedDescription": "### 桌面端\n\n- 观看历史超过 12 条时，可点击「展开全部」滚动查看所有记录，也可以收起。封面随滚动加载，长集名不再挤出卡片。\n- 文件选择、拖放和粘贴均可导入插件订阅。使用本地 JSON 或 TXT 时，完整链接可一次性导入。需要解析相对路径或自动刷新时，请使用在线订阅地址。导入结果会分别提示失败、跳过和已停止支持的 CMS 条目（#158）。\n\n### iOS 与桌面端同步\n\n- iOS 新增「我的 → 数据备份与迁移 → WebDAV 多端同步 → 本机未安装的插件」，可按来源查看并清理收藏和观看历史。记录默认保留。**确认清理并双向同步后，其他设备上的对应记录也会删除**，仍在使用该来源时请保留（#158）。\n- 修复桌面端重启后，旧备份可能让已清理的插件记录重新出现的问题。后续重新收藏或观看的记录仍会保留。\n\n### Android\n\n- 修复本地 HLS 播放列表和预取缓存复用过期地址的问题，改进广告过滤、弹幕显示和插件异常响应处理（#166）。\n- 支持插件返回外挂字幕和可选字幕页，保留 HLS 多轨字幕。跨集播放优先匹配所选语言和简繁偏好，旋转屏幕后重新调整字幕位置（#167）。\n\n感谢 @xinghe-814 提供 Android 播放与字幕改进。\n\n### iOS\n\n- 修复部分 AVC、HEVC 视频误选播放器的问题，以及横屏选集时集号被截断、分组切换后未居中的问题（#168、#165）。\n- 改进自动画中画衔接、音乐起播与换源速度，优化小说搜索和章末预加载，修复从书架继续播放听书及视频时的跳转（#163、#162、#159）。\n\n---\n- **iOS**：包内版本 1.0.39 build 40（IPA 未签名，最低 iOS 16，请自签或巨魔安装）。\n- **Android**：包内版本 1.0.39-android（versionCode 139）。使用统一分发证书签名，可直接覆盖同签名旧版。\n- **macOS (Apple Silicon)**：下载文件名含 `arm64` 的 `.dmg`，将「i短剧」拖入「应用程序」；首次启动如提示已损坏，在终端运行一次 `xattr -cr /Applications/i短剧.app`。\n- **macOS (Intel)**：下载文件名含 `x86_64` 的 `.dmg`，安装方式同上。请根据芯片选择对应安装包，两者不可混用。\n- **Windows (x64 安装版，推荐)**：下载 `*-windows-x64-setup.exe` 双击安装，支持应用内自动更新与历史版本一键回退。- **Windows (x64 便携版)**：下载 `.zip` 解压后直接双击 `iduanju_desktop.exe` 运行（绿色便携包，内置 Rust 核心 `idj_core.dll` 与 `libmpv`）。\n\n请选择 Assets 中的对应平台安装包（IPA / APK / DMG / EXE / ZIP），不要下载 Source code。SHA-256 见附件。\n构建源码：cb0aac818b923a68aaa95d6eb518ac7d0837fc36\n自动构建：https://github.com/my-name-is-alan/iDuanJu/actions/runs/52460457640\n"
+        },
         {
           "version": "1.0.38",
           "date": "2026-12-23T06:35:37Z",
